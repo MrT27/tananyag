@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>24. CSS – elemek csoportosítása</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <style>
+      .programkartya {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 500px;
+        padding: 16px;
+        border: 2px solid #084298;
+        background-color: #eef6ff;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container py-5">
+      <a class="btn btn-secondary mb-4" href="../index.html">Tartalomjegyzék</a>
+      <h1>24. CSS – elemek csoportosítása</h1>
+      <p class="lead">A Digitális műhely egyik programjának címe, leírása és időpontja egyetlen keretbe kerül.</p>
+
+      <h2 class="mt-4">1. Mit fog össze a <code>div</code>?</h2>
+      <p>A <code>div</code> általános tárolóelem. A nyitó és a záró tag közé tett elemek a tárolón belülre kerülnek. A közvetlenül belé ágyazott elemek a gyerekei. Behúzással jelöld, mi van a tárolóban.</p>
+      <p>Ha a csoportnak van pontosabb tartalmi szerepe, használj ahhoz illő elemet. Egy fő navigációhoz például a <code>nav</code> illik. A <code>div</code> jó választás egy olyan belső burkolóhoz, amely a közös megjelenést szolgálja.</p>
+      <pre class="bg-dark text-light p-3 rounded"><code>&lt;div class="programkartya"&gt;
+  &lt;h2&gt;Robotika a műhelyben&lt;/h2&gt;
+  &lt;p&gt;Építs egy egyszerű robotot a csapatoddal!&lt;/p&gt;
+  &lt;p&gt;Időpont: péntek, 14:00.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+      <h2 class="mt-4">2. Egyetlen keret, több elem</h2>
+      <pre class="bg-dark text-light p-3 rounded"><code>.programkartya {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 500px;
+  padding: 16px;
+  border: 2px solid #084298;
+  background-color: #eef6ff;
+}</code></pre>
+      <div class="programkartya mb-3">
+        <h3 class="h4">Robotika a műhelyben</h3>
+        <p>Építs egy egyszerű robotot a csapatoddal!</p>
+        <p class="mb-0">Időpont: péntek, 14:00.</p>
+      </div>
+      <p>A szegély és a belső térköz a tárolóhoz tartozik, ezért egy közös keret látszik. A <code>div</code> szelektor minden <code>div</code> elemet célozna. A <code>.programkartya</code> osztállyal csak a kijelölt tárolókat formázzuk.</p>
+
+      <h2 class="mt-4">3. Vezetett próba a Digitális műhelyben</h2>
+      <ol>
+        <li>Nyisd meg a <a href="../23_css_szovegformazas/index.html">23. órai projekted</a> másolatát. A kezdőlapon az ajánló címsora, leírása és időpontja köré tegyél egy <code>programkartya</code> osztályú <code>div</code>-et. A meglévő címsorszintet, osztályokat és azonosítókat tartsd meg.</li>
+        <li>Másold a fenti szabályt a közös <code>style.css</code> végére. Frissítsd az oldalt. A fejlesztőeszközökben jelöld ki a tárolót, és nézd meg, mely elemek jelennek meg alatta.</li>
+        <li>Helyezd át a záró <code>&lt;/div&gt;</code> taget az időpont elé, majd figyeld meg a keretet. Tedd vissza a záró taget az időpont mögé.</li>
+      </ol>
+
+      <h2 class="mt-4">4. Önálló mini feladat – 10 perc</h2>
+      <ol>
+        <li>A Programok oldalon tegyél közös tárolóba egy meglévő címsort és az alatta következő listát. Használd ismét a <code>programkartya</code> osztályt.</li>
+        <li>A közös CSS-szabályban változtasd meg a keret színét. Ellenőrizd, hogy mindkét tároló kerete változott, a navigáció körül pedig nincs új szegély.</li>
+        <li>Keskenyítsd az ablakot. Ellenőrizd, hogy a kártya elfér, és a keret a teljes tartalmat körülfogja. Ha nem a megfelelő elemek vannak benne, ellenőrizd a nyitó és záró tag helyét.</li>
+      </ol>
+      <a class="btn btn-outline-secondary mt-3" href="../23_css_szovegformazas/index.html">← 23. Szövegformázás és igazítás</a>
+    </main>
+  </body>
+</html>
