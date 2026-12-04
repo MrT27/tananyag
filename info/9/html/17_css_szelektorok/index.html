@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>17. CSS-szelektorok – osztályok és azonosítók</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <style>
+      pre {
+        background-color: #212529;
+        color: #f8f9fa;
+        padding: 1rem;
+        border-radius: .5rem;
+        overflow-x: auto;
+      }
+
+      .pelda p { color: #343a40; }
+      .pelda .ajanlott { color: #084298; }
+      #kovetkezo { background-color: #fff3cd; }
+    </style>
+  </head>
+  <body>
+    <main class="container py-5">
+      <a class="btn btn-secondary mb-4" href="../index.html">Tartalomjegyzék</a>
+      <h1>17. CSS-szelektorok – osztályok és azonosítók</h1>
+      <p class="lead">A Digitális műhely oldalain közös formázást adunk több elemnek, és külön kiemeljük a következő foglalkozást.</p>
+
+      <h2 class="mt-4">1. Mit választ ki a szelektor?</h2>
+      <ul>
+        <li><code>p</code> – minden bekezdést.</li>
+        <li><code>.ajanlott</code> – minden elemet, amelynek van <code>ajanlott</code> osztálya. Ugyanazt az osztályt különböző típusú elemeken és több oldalon is használhatod.</li>
+        <li><code>#kovetkezo</code> – azt az elemet, amelynek az azonosítója <code>kovetkezo</code>. Egy HTML-oldalon egy azonosítóérték csak egyszer szerepelhet.</li>
+      </ul>
+      <p>A pont és a kettőskereszt a CSS-szelektorba kerül. A HTML-ben <code>class="ajanlott"</code> és <code>id="kovetkezo"</code> szerepel. A név írásmódja mindkét fájlban pontosan egyezzen.</p>
+
+      <h2 class="mt-4">2. Vezetett példa</h2>
+      <p>Tippeld meg, mely sorok kapnak kék szöveget, és melyik kap sárga hátteret! A <code>color</code> a szöveg színét, a <code>background-color</code> a hátterét állítja be.</p>
+      <pre><code>&lt;p&gt;A műhely minden héten vár.&lt;/p&gt;
+&lt;p class="ajanlott"&gt;Próbáld ki a robotikát!&lt;/p&gt;
+&lt;p class="ajanlott" id="kovetkezo"&gt;Pénteken webfejlesztés.&lt;/p&gt;</code></pre>
+      <pre><code>p {
+  color: #343a40;
+}
+
+.ajanlott {
+  color: #084298;
+}
+
+#kovetkezo {
+  background-color: #fff3cd;
+}</code></pre>
+      <details class="card p-3">
+        <summary>Eredmény megjelenítése</summary>
+        <div class="pelda mt-3">
+          <p>A műhely minden héten vár.</p>
+          <p class="ajanlott">Próbáld ki a robotikát!</p>
+          <p class="ajanlott mb-0" id="kovetkezo">Pénteken webfejlesztés.</p>
+        </div>
+        <p class="mt-3 mb-0">Az utolsó két sor szövege kék, mert az osztályszelektor erősebb az elemszelektornál. Az utolsó sor sárga hátteret is kap, mert az <code>id</code> és a <code>class</code> ugyanazon az elemen két külön tulajdonságot állít be.</p>
+      </details>
+
+      <h2 class="mt-4">3. Önálló feladat a Digitális műhelyben</h2>
+      <p>Nyisd meg a <a href="../16_kulso_css/index.html">16. órán</a> elkészített projektedet. Mindkét HTML-oldal a közös <code>style.css</code> fájlt használja.</p>
+      <ol>
+        <li>A kezdőlapon az „Alkoss velünk!” címsor, a Programok oldalon pedig a pénteki listaelem kapja meg az <code>ajanlott</code> osztályt.</li>
+        <li>A közös stíluslapban az <code>ajanlott</code> osztály szövegszíne legyen <code>#084298</code>.</li>
+        <li>A kezdőlapon a pénteki időpontot közlő bekezdés kapja a <code>kovetkezo</code> azonosítót. Hagyd meg a korábbi <code>kiemelt</code> osztályát!</li>
+        <li>A <code>style.css</code> végén adj ennek a bekezdésnek világoskék hátteret (<code>#cfe2ff</code>) az azonosító alapján.</li>
+        <li>Frissítsd mindkét oldalt. A két ajánlott elem legyen kék, a világoskék háttér pedig csak a pénteki időpontot közlő bekezdésen jelenjen meg.</li>
+      </ol>
+      <p><strong>Hibakeresés:</strong> ha egyik elem sem változott, ellenőrizd a stíluslap hivatkozását mindkét oldalon. Ha csak egy szabály hiányzik, nézd meg a szelektor kezdőjelét és a név pontos írásmódját.</p>
+      <details class="card p-3">
+        <summary>Tanári megoldás – a módosított sorok</summary>
+        <h3 class="h5 mt-3">index.html</h3>
+        <pre><code>&lt;h2 class="ajanlott"&gt;Alkoss velünk!&lt;/h2&gt;
+&lt;p class="kiemelt" id="kovetkezo"&gt;A következő foglalkozás pénteken 14:00-kor kezdődik.&lt;/p&gt;</code></pre>
+        <h3 class="h5">programok.html</h3>
+        <pre><code>&lt;li class="ajanlott"&gt;Péntek: mobilalkalmazások&lt;/li&gt;</code></pre>
+        <h3 class="h5">style.css</h3>
+        <pre><code>.ajanlott {
+  color: #084298;
+}
+
+#kovetkezo {
+  background-color: #cfe2ff;
+}</code></pre>
+        <p class="mb-0">A <code>#kovetkezo</code> erősebb a <code>.kiemelt</code> szelektornál, ezért a háttér világoskék lesz. A <code>.kiemelt</code> szegélye és belső térköze megmarad.</p>
+      </details>
+
+      <h2 class="mt-4">4. Ellenőrizd magad!</h2>
+      <ol>
+        <li>Milyen szelektort használnál, ha három különböző elemnek ugyanazt a szövegszínt adnád?</li>
+        <li>Hogyan írod le CSS-ben az <code>id="nyitvatartas"</code> elem szelektorát?</li>
+        <li>Mi történik, ha a példában az utolsó bekezdésről leveszed az <code>ajanlott</code> osztályt, de az azonosítót meghagyod?</li>
+      </ol>
+      <a class="btn btn-outline-secondary mt-3" href="../16_kulso_css/index.html">← 16. Külső stíluslap</a>
+    </main>
+  </body>
+</html>
