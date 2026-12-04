@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>23. CSS – szövegformázás és igazítás</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <style>
+      .igazitas-pelda { max-width: 22rem; }
+      .pelda-balra { text-align: left; }
+      .pelda-kozepre { text-align: center; }
+      .pelda-jobbra { text-align: right; }
+      .pelda-sorkizart { text-align: justify; }
+      .pelda-nagybetus { text-transform: uppercase; }
+    </style>
+  </head>
+  <body>
+    <main class="container py-5">
+      <a class="btn btn-secondary mb-4" href="../index.html">Tartalomjegyzék</a>
+      <h1>23. CSS – szövegformázás és igazítás</h1>
+      <p class="lead">A Digitális műhelyben középre kerül az ajánló címe, jobbra az időpont, a hosszabb leírás pedig balra igazítva marad.</p>
+
+      <h2 class="mt-4">1. Szöveg igazítása a dobozon belül</h2>
+      <p>A <code>text-align</code> a dobozon belüli szöveg igazítását állítja be. A szegély és maga a doboz közben a helyén marad.</p>
+      <div class="igazitas-pelda">
+        <p class="border p-2 mb-2 pelda-balra">Balra igazítva – <code>left</code></p>
+        <p class="border p-2 mb-2 pelda-kozepre">Középre igazítva – <code>center</code></p>
+        <p class="border p-2 mb-2 pelda-jobbra">Jobbra igazítva – <code>right</code></p>
+        <p class="border p-2 pelda-sorkizart">Sorkizárt – <code>justify</code>. A műhelyben saját weboldalt készíthetsz, kipróbálhatod a robotikát, és a foglalkozáson együtt dolgozhatsz a többiekkel.</p>
+      </div>
+      <p>A sorkizárás a szavak közötti helyet változtatja, hogy a sorok mindkét szélhez igazodjanak. Az utolsó sor alapból nincs széthúzva. Keskeny hasábban nagy hézagok keletkezhetnek, ezért hasonlítsd össze a balra igazított változattal is.</p>
+
+      <h2 class="mt-4">2. Kisbetűk és nagybetűk</h2>
+      <p>Eredeti szöveg: Következő alkalom. Ugyanez a böngészőben <code>text-transform: uppercase</code> beállítással: <span class="pelda-nagybetus">Következő alkalom</span>.</p>
+      <ul>
+        <li><code>uppercase</code> – nagybetűs megjelenítés.</li>
+        <li><code>lowercase</code> – kisbetűs megjelenítés.</li>
+        <li><code>capitalize</code> – a szavak kezdőbetűjét nagybetűvel jeleníti meg, a többi betűt meghagyja.</li>
+      </ul>
+      <p>A CSS a megjelenítést változtatja meg. A HTML-ben ugyanaz a szöveg marad, ezért a helyesírást továbbra is a HTML-ben javítsd.</p>
+
+      <h2 class="mt-4">3. Vezetett próba a Digitális műhelyben</h2>
+      <ol>
+        <li>Nyisd meg a <a href="../22_css_dobozmodell/index.html">22. órai projekted</a> másolatát. A kezdőlap „Alkoss velünk!” címsorához add hozzá a <code>muhely-cim</code> osztályt. A többi osztályt hagyd meg.</li>
+        <li>Az időpont bekezdésén maradjon a <code>kovetkezo</code> azonosító. A bekezdés elejére írd be: <code>&lt;strong class="cimke"&gt;Következő alkalom&lt;/strong&gt;</code>.</li>
+        <li>Add a szabályokat a közös <code>style.css</code> végére, ments és frissíts.</li>
+      </ol>
+      <pre class="bg-dark text-light p-3 rounded"><code>.muhely-cim { text-align: center; }
+#kovetkezo { text-align: right; }
+.cimke { text-transform: uppercase; }</code></pre>
+
+      <h2 class="mt-4">4. Önálló mini feladat – 10 perc</h2>
+      <ol>
+        <li>Az ajánlóbekezdésben írj három mondatot a Digitális műhelyről. Az <code>ajanlo</code> osztályon próbáld ki a sorkizárást keskeny és széles ablakban. Ezután állítsd vissza balra igazítottra, és jegyezd fel, hol volt egyenletesebben olvasható.</li>
+        <li>Próbáld ki az időpont címkéjén a <code>lowercase</code> és <code>capitalize</code> értékeket is. Hasonlítsd össze a megjelenést a HTML-ben tárolt szöveggel, majd állítsd vissza a nagybetűs megjelenítést.</li>
+        <li>Mentsd el, majd ellenőrizd a kezdőlapot és a Programok oldalt is. Az új formázás a kijelölt elemekre vonatkozzon.</li>
+      </ol>
+      <p><strong>Hibakeresés:</strong> ha a címke helyett a teljes bekezdés nagybetűs lett, ellenőrizd, melyik elem kapta a <code>cimke</code> osztályt. Ha a szöveg középre került, de a doboz helye nem változott, a <code>text-align</code> a várt módon működik.</p>
+      <a class="btn btn-outline-secondary mt-3" href="../22_css_dobozmodell/index.html">← 22. CSS-dobozmodell</a>
+    </main>
+  </body>
+</html>
