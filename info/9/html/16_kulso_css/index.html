@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Átvezetés a CSS-hez – külső stíluslap</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <style>code{color:#b02a37}pre{background:#212529;color:#f8f9fa;padding:1rem;border-radius:.5rem;overflow-x:auto}pre code{color:inherit}.demo{border:1px solid #adb5bd;border-radius:.5rem;padding:1rem}.demo-styled{font-family:Arial,sans-serif;background:#eef6ff;color:#212529}.demo-styled h3{color:#0d6efd}.demo-styled .kiemelt{background:#fff3cd;border-left:5px solid #ffc107;padding:.75rem}</style>
+  </head>
+  <body>
+    <div class="container py-5">
+      <div class="mb-4"><a class="btn btn-secondary btn-lg" href="../index.html">Vissza</a></div>
+      <h1 class="text-center mb-4">16. Átvezetés a CSS-hez – külső stíluslap</h1>
+      <p class="lead text-center mb-4">A HTML megadja, mi található az oldalon; a CSS meghatározza, hogyan jelenjen meg.</p>
+      <div class="d-flex flex-wrap justify-content-center gap-2 mb-5"><span class="badge text-bg-primary fs-6">CSS-alapok</span><span class="badge text-bg-success fs-6">Külső stíluslap</span><span class="badge text-bg-secondary fs-6">Tartalom és megjelenés</span></div>
+
+      <div class="alert alert-primary"><h2 class="h4">Mit fogsz megtanulni?</h2><ul class="mb-0"><li>mi a HTML és a CSS eltérő feladata,</li><li>hogyan készül egy külső <code>style.css</code> fájl,</li><li>hogyan kapcsoljuk a CSS-fájlt a HTML-oldalhoz,</li><li>hogyan épül fel egy CSS-szabály,</li><li>hogyan választunk ki elemeket elem- és osztályszelektorral,</li><li>hogyan ellenőrizzük, hogy valóban betöltődött-e a stíluslap.</li></ul></div>
+
+      <div class="card border-success mt-4"><div class="card-body"><h2 class="h4">Gyakorlóprojekt</h2><p>A HTML-záródolgozat után most egy már működő, kétoldalas digitális műhely webhelyének megjelenését alakítjuk ki egyetlen közös CSS-fájllal.</p><a class="btn btn-success" href="../forrasok/16_kulso_css_kezdofajlok.zip" download>Kezdőfájlok letöltése</a></div></div>
+
+      <h2 class="mt-5">1. Mi a CSS? HTML és CSS: két külön feladat</h2>
+      <p>A tananyagokban gyakran találkozhatsz a <strong>CSS3</strong> névvel. A hétköznapi használatban egyszerűen CSS-t mondunk. A CSS fejlődő szabvány: a böngészők az újabb lehetőségek mellett a korábban bevezetett alapvető szabályokat is támogatják.</p>
+      <div class="row g-3"><div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="h5">HTML – tartalom és szerkezet</h3><ul><li>címsor, bekezdés, lista, kép;</li><li>navigáció és fő tartalom;</li><li>jelentés és hierarchia.</li></ul></div></div></div><div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="h5">CSS – megjelenés</h3><ul><li>szín és betűtípus;</li><li>méret és térköz;</li><li>szegély és háttér;</li><li>később elrendezés és reszponzivitás.</li></ul></div></div></div></div>
+      <div class="alert alert-warning mt-3"><strong>Alapelv:</strong> attól, hogy egy szöveget nagyobbra vagy félkövérre formázunk, még nem lesz címsor. A tartalmi szerepet HTML-lel, a megjelenést CSS-sel adjuk meg. A CSS nemcsak „szépít”: az elemek elhelyezését, az oldal elrendezését és később a különböző képernyőméretekhez való alkalmazkodást is szabályozza.</div>
+
+      <h2 class="mt-5">2. Ugyanaz a HTML, más megjelenés</h2>
+      <div class="row g-3"><div class="col-md-6"><div class="demo"><h3>Digitális műhely</h3><p>Programozás, robotika és webfejlesztés.</p><p class="kiemelt">A foglalkozás 14:00-kor kezdődik.</p></div></div><div class="col-md-6"><div class="demo demo-styled"><h3>Digitális műhely</h3><p>Programozás, robotika és webfejlesztés.</p><p class="kiemelt">A foglalkozás 14:00-kor kezdődik.</p></div></div></div>
+      <p class="mt-3">A két példa tartalma azonos. A jobb oldali változat megjelenését CSS-szabályok módosítják.</p>
+      <div class="card border-info"><div class="card-body"><h3 class="h5">Nézd meg működés közben!</h3><p>A W3Schools bemutatójában ugyanaz a HTML-oldal négy különböző stíluslappal, illetve CSS nélkül is megtekinthető. Figyeld meg, hogy a tartalom és a HTML-szerkezet nem változik, mégis más lesz a szín, a menü helye, az elrendezés és a teljes vizuális hatás.</p><a class="btn btn-info" href="https://www.w3schools.com/CSS/demo_default.htm">Azonos HTML, különböző stíluslapok</a></div></div>
+
+      <h2 class="mt-5">3. A külső stíluslap létrehozása</h2>
+      <ol><li>A HTML-fájlok mellé hozz létre egy <code>style.css</code> nevű fájlt!</li><li>A CSS-fájlban ne legyen <code>html</code>, <code>head</code>, <code>body</code> vagy <code>style</code> tag!</li><li>A HTML-oldal <code>head</code> részében hivatkozz a fájlra!</li></ol>
+      <pre><code>&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;title&gt;Digitális műhely&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css" /&gt;
+&lt;/head&gt;</code></pre>
+      <div class="alert alert-info">A <code>link</code> elem a <code>head</code> részbe kerül. A <code>rel="stylesheet"</code> megmondja, hogy stíluslapot kapcsolunk, a <code>href</code> pedig a CSS-fájl útvonalát adja meg.</div>
+
+      <h2 class="mt-5">4. A CSS-szabály felépítése</h2>
+      <pre><code>h1 {
+  color: #0d6efd;
+  text-align: center;
+}</code></pre>
+      <ul><li><code>h1</code>: szelektor – megmondja, melyik elemet választjuk ki;</li><li><code>color</code>: tulajdonság – megnevezi, mit változtatunk;</li><li><code>#0d6efd</code>: érték – megadja a választott beállítást;</li><li>a tulajdonság és az érték között kettőspont, a deklaráció végén pontosvessző áll.</li></ul>
+
+      <h2 class="mt-5">5. Elemszelektor</h2>
+      <p>Az elemszelektor az adott típus minden elemére érvényes.</p>
+      <pre><code>body {
+  font-family: Arial, sans-serif;
+  background-color: #f8f9fa;
+  color: #212529;
+}
+
+h1 {
+  color: #0d6efd;
+}</code></pre>
+      <p>A fenti szabály minden <code>h1</code> színét megváltoztatja, és az egész <code>body</code> alapszíneit, valamint betűtípusát beállítja.</p>
+
+      <h2 class="mt-5">6. Osztályszelektor</h2>
+      <p>Ha nem minden azonos típusú elemet, csak néhány kijelölt elemet szeretnénk formázni, osztályt használunk.</p>
+      <pre><code>&lt;p class="kiemelt"&gt;A foglalkozás 14:00-kor kezdődik.&lt;/p&gt;</code></pre>
+      <pre><code>.kiemelt {
+  background-color: #fff3cd;
+  border-left: 5px solid #ffc107;
+  padding: 12px;
+}</code></pre>
+      <p>A HTML-ben <code>class="kiemelt"</code>, a CSS-ben pedig ponttal kezdődő <code>.kiemelt</code> szelektor szerepel.</p>
+
+      <h2 class="mt-5">7. Miért jobb a külső CSS?</h2>
+      <ul><li>Ugyanaz a stíluslap több HTML-oldalhoz kapcsolható.</li><li>Egyetlen fájlban módosítható az egész webhely megjelenése.</li><li>A HTML áttekinthető marad, mert nem keverjük bele a formázási szabályokat.</li><li>A böngésző a már letöltött CSS-fájlt több oldalon is felhasználhatja.</li></ul>
+      <h3 class="h4 mt-4">A CSS megadásának három módja</h3>
+      <div class="table-responsive"><table class="table table-bordered align-middle"><thead class="table-light"><tr><th>Módszer</th><th>Hol található a CSS?</th><th>Mikor használható?</th></tr></thead><tbody><tr><td><strong>Soron belüli CSS</strong><br><code>style</code> attribútum</td><td>Közvetlenül egy HTML-elem nyitó tagjében.</td><td>Ritka, egyedi kivételnél; tanulói projektnél általában kerüljük.</td></tr><tr><td><strong>Belső CSS</strong><br><code>style</code> elem</td><td>Az adott HTML-oldal <code>head</code> részében.</td><td>Egyetlen oldal rövid próbájánál vagy bemutatójánál.</td></tr><tr><td><strong>Külső CSS</strong><br><code>link</code> elem</td><td>Külön <code>.css</code> fájlban.</td><td>Többoldalas webhelyhez ez az alapértelmezett megoldás.</td></tr></tbody></table></div>
+      <p><strong>Soron belüli példa:</strong></p>
+      <pre><code>&lt;h1 style="color: blue;"&gt;Digitális műhely&lt;/h1&gt;</code></pre>
+      <p>Ez csak az adott <code>h1</code> elemre hat. Sok elemnél nehezen karbantartható, mert ugyanazt a szabályt többször kellene leírni.</p>
+      <p><strong>Belső CSS:</strong></p>
+      <pre><code>&lt;head&gt;
+  &lt;style&gt;
+    h1 {
+      color: blue;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;</code></pre>
+      <p>A <code>style</code> elemben CSS-szabályok vannak, nem HTML-tartalom. Ezek csak arra az egy HTML-oldalra érvényesek.</p>
+      <p><strong>Külső CSS:</strong></p>
+      <pre><code>&lt;link rel="stylesheet" href="style.css" /&gt;</code></pre>
+      <div class="alert alert-secondary"><strong>A választott módszerünk:</strong> a többoldalas projektekben külső stíluslapot használunk. HTML5-ben a <code>type="text/css"</code> attribútumot nem szükséges megadni.</div>
+
+      <h3 class="h4 mt-4">Fájlnevek és útvonalak</h3>
+      <pre><code>digitalis-muhely/
+├── index.html
+├── programok.html
+└── style.css</code></pre>
+      <p>Ha a három fájl ugyanabban a mappában van, a helyes hivatkozás <code>href="style.css"</code>. A CSS-fájl neve lehet például <code>style.css</code> vagy <code>main.css</code>, de a <code>.css</code> kiterjesztés kötelező, és a <code>href</code> értékének pontosan egyeznie kell a fájlnévvel.</p>
+
+      <h2 class="mt-5">8. A kaszkád első szabálya</h2>
+      <p>Ha két azonos erősségű szabály ugyanazt a tulajdonságot állítja, általában a később leírt szabály érvényesül.</p>
+      <pre><code>h1 { color: blue; }
+h1 { color: green; }</code></pre>
+      <p>A címsor zöld lesz. A kaszkád és a szelektorok erősségének részletes szabályait a következő CSS-egységekben tanuljuk.</p>
+
+      <h2 class="mt-5">9. Önálló gyakorlófeladat</h2>
+      <div class="card border-primary mb-4"><div class="card-body"><ol><li>Töltsd le és csomagold ki a kezdőfájlokat!</li><li>Kapcsold a <code>style.css</code> fájlt az <code>index.html</code> és a <code>programok.html</code> oldalhoz!</li><li>A <code>body</code> betűtípusa legyen Arial, háttere <code>#f8f9fa</code>, szövegszíne <code>#212529</code>!</li><li>A <code>h1</code> színe legyen <code>#0d6efd</code>, a szöveg kerüljön középre!</li><li>A <code>nav</code> háttere legyen <code>#212529</code>, belső térköze 12 képpont!</li><li>A navigáció hivatkozásai legyenek fehérek!</li><li>Az <code>index.html</code> fontos bekezdésének adj <code>kiemelt</code> osztályt!</li><li>A <code>.kiemelt</code> kapjon világossárga hátteret, 5 képpontos bal oldali szegélyt és 12 képpontos belső térközt!</li><li>Mentsd a fájlokat, és ellenőrizd mindkét oldalt böngészőben!</li></ol><p class="mb-0"><strong>Pluszfeladat:</strong> a <code>main</code> legnagyobb szélessége legyen 900 képpont, és kerüljön vízszintesen középre!</p></div></div>
+
+      <h2 class="mt-5">10. Hibakeresés</h2>
+      <div class="table-responsive"><table class="table table-bordered"><thead class="table-light"><tr><th>Jelenség</th><th>Mit ellenőrizz?</th></tr></thead><tbody><tr><td>Semmi sem változik.</td><td>A <code>link</code> a <code>head</code> részben van-e, pontos-e a <code>href</code>, és elmentetted-e mindkét fájlt?</td></tr><tr><td>A szerkesztő nem találja a CSS-fájlt.</td><td>Ugyanazt a projektmappát nyitottad-e meg, és a HTML-, illetve CSS-fájl valóban a megfelelő mappában van-e?</td></tr><tr><td>Csak az egyik oldal formázott.</td><td>Mindkét HTML-fájlban szerepel-e a stíluslap hivatkozása?</td></tr><tr><td>Az osztály formázása nem működik.</td><td>A HTML-ben pontos-e a <code>class</code> értéke, a CSS-ben szerepel-e előtte pont?</td></tr><tr><td>Egy szabály után a többi sem működik.</td><td>Hiányzik-e kapcsos zárójel, kettőspont vagy pontosvessző?</td></tr><tr><td>Rossz elemek változtak meg.</td><td>A megfelelő szelektort használtad-e?</td></tr></tbody></table></div>
+
+      <h2 class="mt-5">11. Ellenőrizd magad!</h2>
+      <div class="card mb-3"><div class="card-body"><p class="mb-0"><strong>1.</strong> Mi a HTML és mi a CSS feladata?</p></div></div><div class="card mb-3"><div class="card-body"><p class="mb-0"><strong>2.</strong> Melyik HTML-elem kapcsolja a külső stíluslapot?</p></div></div><div class="card mb-3"><div class="card-body"><p class="mb-0"><strong>3.</strong> Mit jelent a szelektor, a tulajdonság és az érték?</p></div></div><div class="card mb-3"><div class="card-body"><p class="mb-0"><strong>4.</strong> Hogyan jelölünk osztályt a HTML-ben és a CSS-ben?</p></div></div><div class="card mb-3"><div class="card-body"><p class="mb-0"><strong>5.</strong> Miért előnyös egy közös külső CSS-fájl több oldal esetén?</p></div></div>
+
+      <div class="alert alert-success mt-4"><strong>Összefoglalás:</strong> a HTML a tartalmat és a szerkezetet, a CSS a megjelenést írja le. A külső stíluslapot <code>link</code> elemmel kapcsoljuk a HTML-hez, a formázandó elemeket pedig szelektorokkal választjuk ki.</div>
+      <div class="d-flex justify-content-between gap-3 mt-5"><a class="btn btn-outline-secondary" href="../14_osszefoglalo_gyakorlat/index.html">← 14. Összetett HTML-gyakorlás</a><a class="btn btn-secondary" href="../index.html">Tartalomjegyzék</a><span></span></div>
+    </div>
+  </body>
+</html>

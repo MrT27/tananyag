@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Összetett HTML-gyakorlófeladat</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <style>code{color:#b02a37}pre{background:#212529;color:#f8f9fa;padding:1rem;border-radius:.5rem;overflow-x:auto}pre code{color:inherit}</style>
+  </head>
+  <body>
+    <div class="container py-5">
+      <div class="mb-4"><a class="btn btn-secondary btn-lg" href="../index.html">Vissza</a></div>
+      <h1 class="text-center mb-4">14. Összetett HTML-gyakorlófeladat</h1>
+      <p class="lead text-center mb-4">Egy többoldalas webhely elkészítésével rendszerezzük az eddig tanult HTML-ismereteket.</p>
+      <div class="d-flex flex-wrap justify-content-center gap-2 mb-5"><span class="badge text-bg-primary fs-6">ICDL Webszerkesztés</span><span class="badge text-bg-success fs-6">Ágazati alapvizsga</span><span class="badge text-bg-secondary fs-6">Összefoglalás</span></div>
+
+      <div class="alert alert-primary"><h2 class="h4">A gyakorlás célja</h2><ul class="mb-0"><li>önállóan kialakítani egy szabályos HTML5-dokumentumot,</li><li>pontosan követni egy hosszabb feladatleírást,</li><li>helyesen használni a címsorokat, bekezdéseket, kiemeléseket, listákat és táblázatokat,</li><li>működő belső, külső és képes hivatkozásokat készíteni,</li><li>szemantikus elemekkel áttekinthető oldalszerkezetet létrehozni,</li><li>a kész webhelyet böngészőben és validátorral ellenőrizni.</li></ul></div>
+
+      <div class="card border-success mt-4"><div class="card-body"><h2 class="h4">Kezdőcsomag</h2><p>A csomag három HTML-fájlt, két képet és egy nyers szövegfájlt tartalmaz. A képeket és a szöveget nem kell külön letölteni.</p><a class="btn btn-success" href="../forrasok/14_osszefoglalo_gyakorlat_kezdofajlok.zip" download>Kezdőfájlok letöltése</a></div></div>
+
+      <h2 class="mt-5">1. A feladat</h2>
+      <p>Készítsd el a <strong>Digitális pályaorientációs nap</strong> háromoldalas webhelyét! A munkát a kezdőcsomag fájljaiban végezd. Új HTML-fájlt nem kell létrehoznod.</p>
+      <div class="table-responsive"><table class="table table-bordered align-middle"><thead class="table-light"><tr><th>Fájl</th><th>Szerepe</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>Kezdőlap és az esemény rövid bemutatása</td></tr><tr><td><code>programok.html</code></td><td>A programok listája és időbeosztása</td></tr><tr><td><code>helyszinek.html</code></td><td>A helyszínek és a megközelítés leírása</td></tr></tbody></table></div>
+
+      <h2 class="mt-5">2. Közös követelmények mindhárom oldalon</h2>
+      <div class="card mb-4"><div class="card-body"><ol class="mb-0"><li>Legyen szabályos HTML5-dokumentumszerkezet, magyar nyelv és UTF-8 karakterkódolás!</li><li>A böngészőfül címe minden oldalon illeszkedjen az oldal tartalmához!</li><li>A látható tartalom <code>header</code>, <code>nav</code>, <code>main</code> és <code>footer</code> elemekbe kerüljön!</li><li>A navigáció mindhárom oldalra mutasson relatív hivatkozással!</li><li>Oldalanként pontosan egy <code>h1</code> legyen, az alfejezetekhez pedig <code>h2</code> és szükség esetén <code>h3</code> címsorokat használj!</li><li>A láblécben szerepeljen: „9. évfolyam – HTML-összefoglaló gyakorlat”.</li></ol></div></div>
+
+      <h2 class="mt-5">3. A kezdőlap feladatai</h2>
+      <div class="card border-primary mb-4"><div class="card-body"><ol class="mb-0"><li>A nyers szövegből készíts két bekezdést!</li><li>A dátumot emeld ki <code>strong</code>, a mottót <code>em</code> elemmel!</li><li>Helyezd el a <code>digitalis_nap.svg</code> képet 800 × 450 képpont méretben, értelmes alternatív szöveggel!</li><li>A képet és a képaláírást fogd össze <code>figure</code> és <code>figcaption</code> elemmel!</li><li>A kép legyen kattintható, és vezessen a <code>programok.html</code> oldalra!</li><li>Készíts számozatlan listát a három fő témából: webfejlesztés, robotika, mobilalkalmazások!</li><li>Készíts külső hivatkozást a micro:bit hivatalos oldalára teljes <code>https://</code> címmel!</li></ol></div></div>
+
+      <h2 class="mt-5">4. A programok oldal feladatai</h2>
+      <div class="card border-primary mb-4"><div class="card-body"><ol class="mb-0"><li>A programokat rendezd három külön <code>article</code> elembe!</li><li>Minden programnak legyen <code>h2</code> címsora és rövid leírása!</li><li>A szükséges felszereléseket számozatlan listában jelenítsd meg!</li><li>Készíts táblázatot „A pályaorientációs nap időbeosztása” címmel!</li><li>A táblázat oszlopai: Időpont, Program, Terem. Használj <code>caption</code>, <code>thead</code>, <code>tbody</code> és megfelelő <code>scope</code> attribútumokat!</li><li>A „Helyszínek és megközelítés” szöveg mutasson a <code>helyszinek.html</code> oldalra!</li></ol></div></div>
+
+      <h2 class="mt-5">5. A helyszínek oldal feladatai</h2>
+      <div class="card border-primary mb-4"><div class="card-body"><ol class="mb-0"><li>A három helyszínt számozott listában sorold fel!</li><li>A közlekedési tanács kerüljön <code>aside</code> elembe!</li><li>Helyezd el a <code>terkep.svg</code> képet értelmes alternatív szöveggel!</li><li>A „Vissza a programokhoz” hivatkozás vezessen a <code>programok.html</code> oldalra!</li><li>A fontos figyelmeztetést emeld ki <code>strong</code> elemmel!</li></ol></div></div>
+
+      <h2 class="mt-5">6. Ellenőrzési sorrend</h2>
+      <ol><li>Nyisd meg mindhárom oldalt böngészőben!</li><li>Próbáld ki az összes navigációs hivatkozást és a kattintható képet!</li><li>Ellenőrizd, hogy minden kép megjelenik-e, és az útvonalak relatívak-e!</li><li>Nézd át a címsorok sorrendjét!</li><li>Validáld mindhárom HTML-fájlt!</li><li>Javítsd a hibákat, majd validáld újra az oldalakat!</li></ol>
+
+      <h2 class="mt-5">7. Önellenőrző lista</h2>
+      <div class="table-responsive"><table class="table table-bordered"><thead class="table-light"><tr><th>Szempont</th><th>Rendben</th></tr></thead><tbody><tr><td>Három működő, egymásra hivatkozó oldal</td><td>□</td></tr><tr><td>Szabályos HTML5-szerkezet és pontos címek</td><td>□</td></tr><tr><td>Helyes címsorhierarchia és szemantikus elemek</td><td>□</td></tr><tr><td>Bekezdések, kiemelések és listák</td><td>□</td></tr><tr><td>Két megjelenő kép, megfelelő alternatív szöveggel</td><td>□</td></tr><tr><td>Működő képes, belső és külső hivatkozás</td><td>□</td></tr><tr><td>Szabályos táblázat címmel és fejlécekkel</td><td>□</td></tr><tr><td>Mindhárom oldal hibamentesen validálható</td><td>□</td></tr></tbody></table></div>
+
+      <h2 class="mt-5">8. Időre végzett próba</h2>
+      <div class="alert alert-danger"><strong>ICDL-próba:</strong> a feladatot először segítséggel oldd meg. Később egy tiszta kezdőcsomagból 45 perc alatt, segédeszköz nélkül is készítsd el. A végén legalább 5 perc maradjon a hivatkozások és a validálás ellenőrzésére.</div>
+
+      <div class="alert alert-success mt-4"><strong>Összefoglalás:</strong> ebben a gyakorlatban nem tanulunk új HTML-elemet. A cél az eddigi ismeretek pontos, önálló és ellenőrzött alkalmazása egy többoldalas webhelyen.</div>
+      <div class="d-flex justify-content-between gap-3 mt-5"><a class="btn btn-outline-secondary" href="../13_szemantikus_szerkezet/index.html">← 13. Szemantikus szerkezet</a><a class="btn btn-secondary" href="../index.html">Tartalomjegyzék</a><span></span></div>
+    </div>
+  </body>
+</html>

@@ -104,6 +104,9 @@ Az elkészült tananyag:
 11. HTML-táblázatok
 12. HTML-validálás és hibakeresés
 13. Szemantikus HTML-oldalszerkezet
+14. Összetett HTML-gyakorlófeladat
+15. HTML-záródolgozat
+16. Átvezetés a CSS-hez – külső stíluslap
 
 A 3–8. egységek közlekedés témájú példái a jelenségalapú tanulás hetéhez készültek. A 9. egységtől nem kötelező a közlekedési tematika.
 
@@ -182,9 +185,8 @@ Az alábbi eltéréseket a további fejlesztés során tudatosan kell kezelni:
 
 ### Közvetlenül következő HTML-anyagok
 
-1. összetett HTML-gyakorlófeladat az eddig tanult elemekből;
-2. teljes HTML-záródolgozat;
-3. átvezetés a külső CSS-fájl használatához.
+1. CSS-szintaxis és szelektorok részletes gyakorlása;
+2. öröklődés, kaszkád és specificitás alapjai.
 
 ### Későbbi, tanmenet szerinti blokkok
 
@@ -222,6 +224,22 @@ Az alábbi eltéréseket a további fejlesztés során tudatosan kell kezelni:
 - A képeket és listákat tartalmazó korábbi dolgozat helyett a 7. egységbe kizárólag az 1–6. tananyag ismereteit mérő dolgozat került; a képek, kattintható képek és listák sorszáma 8–10-re változott.
 - Elkészült a 12. HTML-validálás és hibakeresés egység hibás kezdőprojekttel, hibanaplóval, W3C HTML Checker- és Chrome DevTools-gyakorlattal.
 - Elkészült a 13. Szemantikus HTML-oldalszerkezet egység a `figure`, `figcaption`, `div` és `span` elemekkel együtt.
+
+### 2026. december 4.
+
+- Elkészült a 14. Összetett HTML-gyakorlófeladat.
+- A gyakorlat háromoldalas webhelyen rendszerezi a dokumentumszerkezetet, szemantikus elemeket, címsorokat, bekezdéseket, kiemeléseket, listákat, táblázatokat, képeket és hivatkozásokat.
+- Elkészült a külön letölthető tanulói kezdőcsomag két helyi SVG-képpel és nyers szövegfájllal.
+- Következő tervezett HTML-fejlesztés: teljes, 45 perces HTML-záródolgozat kezdőfájlokkal, javítókulccsal és részpontozással.
+- Elkészült a 15. HTML-záródolgozat a rögzített ICDL-paraméterek szerint: 45 perc, 6 elméleti kérdés, 15 gyakorlati részfeladat, 36 pont.
+- Elkészült a tanulói kezdőcsomag, a teljes tanári megoldás és a részpontozásos javítási útmutató.
+- Következő tervezett HTML-fejlesztés: átvezetés a külső CSS-fájl használatához.
+- Elkészült a 16. Átvezetés a CSS-hez – külső stíluslap egység.
+- Az egység különválasztja a HTML tartalmi-szerkezeti és a CSS megjelenési szerepét, bemutatja a külső stíluslap csatolását, a CSS-szabály felépítését, valamint az elem- és osztályszelektor első használatát.
+- Elkészült a kétoldalas gyakorlóprojekt külön, üres <code>style.css</code> fájllal.
+- Következő fejlesztés: CSS-szintaxis és szelektorok részletes gyakorlása, majd öröklődés, kaszkád és specificitás.
+- A 16. egység a CSS-bevezető videó leirata alapján kiegészült a CSS/CSS3 elnevezés tisztázásával és a W3Schools „azonos HTML, különböző stíluslapok” bemutatójával; a CSS szerepét nem puszta díszítésként, hanem megjelenés-, elrendezés- és reszponzivitás-szabályozásként rögzíti.
+- A CSS-kurzus 23. videójának leirata alapján a 16. egység kiegészült a soron belüli, belső és külső CSS összehasonlításával, a karbantarthatósági szempontokkal, valamint a fájlnevek és relatív útvonalak ellenőrzésével. A leirat elavult vagy pontatlan részei nem kerültek át: VS Code-ot használunk, a <code>style</code> elem tartalma CSS, és HTML5-ben nem írunk felesleges <code>type="text/css"</code> attribútumot.
 
 ---
 

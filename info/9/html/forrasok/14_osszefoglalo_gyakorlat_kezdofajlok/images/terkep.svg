@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-labelledby="title desc">
+  <title id="title">Az iskola egyszerűsített térképe</title><desc id="desc">Három tanterem helyét bemutató sematikus alaprajz.</desc>
+  <rect width="800" height="450" fill="#f8f9fa"/><rect x="80" y="70" width="640" height="310" rx="18" fill="#dee2e6" stroke="#495057" stroke-width="6"/>
+  <path d="M400 70v310M80 225h640" stroke="#fff" stroke-width="18"/>
+  <rect x="120" y="105" width="220" height="80" rx="10" fill="#0d6efd"/><rect x="460" y="105" width="220" height="80" rx="10" fill="#198754"/><rect x="120" y="265" width="220" height="80" rx="10" fill="#6f42c1"/>
+  <g fill="#fff" font-family="sans-serif" font-size="25" text-anchor="middle"><text x="230" y="155">8-as terem</text><text x="570" y="155">12-es terem</text><text x="230" y="315">10-es terem</text></g>
+  <text x="570" y="315" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#212529">Főbejárat →</text>
+</svg>

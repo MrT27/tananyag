@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML-záródolgozat</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+  </head>
+  <body>
+    <div class="container py-5">
+      <div class="mb-4"><a class="btn btn-secondary btn-lg" href="../index.html">Vissza</a></div>
+      <h1 class="text-center mb-4">15. HTML-záródolgozat</h1>
+      <p class="lead text-center mb-4">45 perc · 36 pont · segédeszköz nélkül</p>
+      <div class="d-flex flex-wrap justify-content-center gap-2 mb-5"><span class="badge text-bg-danger fs-6">Számonkérés</span><span class="badge text-bg-primary fs-6">ICDL-típusú</span><span class="badge text-bg-success fs-6">Ágazati alapvizsga</span></div>
+
+      <div class="alert alert-warning"><strong>Vizsgaszabály:</strong> a munka során csak a biztosított kezdőfájlokat és a Visual Studio Code-ot használhatod. Internet, jegyzet, korábbi megoldás és MI-eszköz nem használható.</div>
+
+      <div class="card border-danger mb-4"><div class="card-body"><h2 class="h4">Kezdőfájlok</h2><p>Töltsd le, csomagold ki, majd a kibontott mappában dolgozz! A mappa és a fájlok nevét ne változtasd meg.</p><a class="btn btn-danger" href="../forrasok/15_html_zarodolgozat_kezdofajlok.zip" download>Kezdőfájlok letöltése</a></div></div>
+
+      <h2 class="mt-5">A rész – Elmélet (6 pont)</h2>
+      <p>Minden kérdésnél pontosan egy helyes válasz van. A válasz betűjelét írd a <code>valaszok.txt</code> fájlba!</p>
+      <ol>
+        <li class="mb-3"><strong>Melyik elem tartalmazza a böngészőfülön megjelenő címet?</strong><br>A) <code>h1</code> &nbsp; B) <code>title</code> &nbsp; C) <code>header</code> &nbsp; D) <code>caption</code></li>
+        <li class="mb-3"><strong>Melyik relatív útvonal mutat a jelenlegi mappa szülőmappájában lévő <code>index.html</code> fájlra?</strong><br>A) <code>/index.html</code> &nbsp; B) <code>index/index.html</code> &nbsp; C) <code>../index.html</code> &nbsp; D) <code>./../oldal.html</code></li>
+        <li class="mb-3"><strong>Mi az <code>alt</code> attribútum elsődleges szerepe?</strong><br>A) A kép méretezése &nbsp; B) A kép helyettesítő szövege &nbsp; C) A kép keretezése &nbsp; D) A kép letöltése</li>
+        <li class="mb-3"><strong>Melyik elem jelöl számozott listát?</strong><br>A) <code>ul</code> &nbsp; B) <code>li</code> &nbsp; C) <code>dl</code> &nbsp; D) <code>ol</code></li>
+        <li class="mb-3"><strong>Melyik elem való egy táblázat látható címének megadására?</strong><br>A) <code>legend</code> &nbsp; B) <code>title</code> &nbsp; C) <code>caption</code> &nbsp; D) <code>thead</code></li>
+        <li class="mb-3"><strong>Melyik elem fogja össze az oldal egyedi fő tartalmát?</strong><br>A) <code>main</code> &nbsp; B) <code>head</code> &nbsp; C) <code>meta</code> &nbsp; D) <code>span</code></li>
+      </ol>
+
+      <h2 class="mt-5">B rész – Gyakorlati feladat (30 pont)</h2>
+      <p>Nyisd meg a kezdőmappát a Visual Studio Code-ban! A feladat egy <strong>Iskolai robotikakiállítás</strong> kétoldalas webhelyének befejezése.</p>
+
+      <div class="table-responsive"><table class="table table-bordered align-middle"><thead class="table-light"><tr><th style="width:4rem">#</th><th>Részfeladat</th><th style="width:6rem">Pont</th></tr></thead><tbody>
+        <tr><td>1.</td><td>Az <code>index.html</code> dokumentumnyelvét állítsd magyarra, a böngészőfül címe legyen „Robotikakiállítás”!</td><td>2</td></tr>
+        <tr><td>2.</td><td>A látható tartalmat rendezd <code>header</code>, <code>nav</code>, <code>main</code> és <code>footer</code> elemekbe!</td><td>2</td></tr>
+        <tr><td>3.</td><td>A főcím „Iskolai robotikakiállítás” legyen <code>h1</code>, a „Mit próbálhatsz ki?” és a „Fontos tudnivalók” cím pedig <code>h2</code>!</td><td>2</td></tr>
+        <tr><td>4.</td><td>A <code>nyers_szoveg.txt</code> első két bekezdését helyezd el a főcím után két külön <code>p</code> elemben!</td><td>2</td></tr>
+        <tr><td>5.</td><td>Az első bekezdésben a dátumot <code>strong</code>, a másodikban az „Alkoss, programozz, fedezz fel!” szöveget <code>em</code> elemmel emeld ki!</td><td>2</td></tr>
+        <tr><td>6.</td><td>Készíts működő navigációt a <code>Kezdőlap</code> és a <code>Program</code> oldal között relatív hivatkozásokkal!</td><td>2</td></tr>
+        <tr><td>7.</td><td>Helyezd el az <code>images/robot.svg</code> képet 800 × 450 méretben, a tartalmat helyettesítő alternatív szöveggel!</td><td>2</td></tr>
+        <tr><td>8.</td><td>A képet és a „Diákok robotokat mutatnak be.” képaláírást fogd össze <code>figure</code> és <code>figcaption</code> elemmel!</td><td>2</td></tr>
+        <tr><td>9.</td><td>Tedd kattinthatóvá a képet úgy, hogy a <code>program.html</code> oldalra vezessen!</td><td>2</td></tr>
+        <tr><td>10.</td><td>A három kipróbálható tevékenységből készíts számozatlan listát: micro:bit-programozás; akadálykerülő robot; robotfoci.</td><td>2</td></tr>
+        <tr><td>11.</td><td>Készíts külső hivatkozást „A micro:bit hivatalos oldala” szöveggel a <code>https://microbit.org/</code> címre!</td><td>2</td></tr>
+        <tr><td>12.</td><td>A <code>program.html</code> oldalon a három programpontot rendezd számozott listába!</td><td>2</td></tr>
+        <tr><td>13.</td><td>Készíts táblázatot „A kiállítás időrendje” címmel! Az oszlopok: Időpont, Program, Helyszín. Az adatokat a kezdőfájl megjegyzésében találod.</td><td>2</td></tr>
+        <tr><td>14.</td><td>A táblázat oszlopfejlécei <code>th</code> elemek legyenek megfelelő <code>scope</code> attribútummal; a fejlécet <code>thead</code>, az adatokat <code>tbody</code> fogja össze!</td><td>2</td></tr>
+        <tr><td>15.</td><td>Javítsd ki a kezdőfájlokban található hibás záró taget és hibás képútvonalat, majd ellenőrizd mindkét oldalt böngészőben!</td><td>2</td></tr>
+      </tbody><tfoot><tr class="table-dark"><th colspan="2">Gyakorlati rész összesen</th><th>30</th></tr></tfoot></table></div>
+
+      <h2 class="mt-5">Leadás előtti ellenőrzés</h2>
+      <ul><li>A <code>valaszok.txt</code> tartalmazza mind a hat elméleti választ.</li><li>Mindkét HTML-oldal megnyílik.</li><li>A navigáció és a kattintható kép működik.</li><li>A robot képe megjelenik.</li><li>A táblázatnak három logikai oszlopa és három adatsora van.</li><li>A teljes kezdőmappát adod le.</li></ul>
+
+      <div class="alert alert-secondary"><strong>Értékelés:</strong> maximum 36 pont. A sikeres ICDL-szintű teljesítmény határa 27 pont (75%). Az iskolai osztályzatot a tanár által előre közölt ponthatárok alapján kapod.</div>
+      <div class="d-flex justify-content-between gap-3 mt-5"><a class="btn btn-outline-secondary" href="../14_osszefoglalo_gyakorlat/index.html">← 14. Összetett gyakorlás</a><a class="btn btn-secondary" href="../index.html">Tartalomjegyzék</a><span></span></div>
+    </div>
+  </body>
+</html>
