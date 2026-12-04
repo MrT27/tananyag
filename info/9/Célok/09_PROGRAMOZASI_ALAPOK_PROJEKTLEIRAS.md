@@ -112,6 +112,7 @@ Az elkészült tananyag:
 19. CSS – szegélyek
 20. CSS – méretezés
 21. CSS – belső és külső térköz
+22. CSS – dobozmodell és `box-sizing`
 
 A 3–8. egységek közlekedés témájú példái a jelenségalapú tanulás hetéhez készültek. A 9. egységtől nem kötelező a közlekedési tematika.
 
@@ -190,7 +191,7 @@ Az alábbi eltéréseket a további fejlesztés során tudatosan kell kezelni:
 
 ### Közvetlenül következő HTML-anyagok
 
-1. A dobozmodell és a `box-sizing` a Digitális műhely projektben.
+1. Szövegformázás és igazítás a Digitális műhely projektben.
 
 ### Későbbi, tanmenet szerinti blokkok
 
