@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>20. CSS – méretezés</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <style>
+      .meretpelda {
+        box-sizing: content-box;
+        border: 2px solid #084298;
+        overflow-wrap: anywhere;
+      }
+
+      .rogzitett { width: 180px; }
+      .rugalmas { width: 50%; }
+    </style>
+  </head>
+  <body>
+    <main class="container py-5">
+      <a class="btn btn-secondary mb-4" href="../index.html">Tartalomjegyzék</a>
+      <h1>20. CSS – méretezés</h1>
+      <p class="lead">Mekkora legyen egy ajánló a Digitális műhely oldalán, hogy keskeny ablakban is olvasható maradjon?</p>
+
+      <h2 class="mt-4">1. Szélesség képpontban és százalékban</h2>
+      <p>A <code>width</code> a szélességet adja meg. A <code>180px</code> rögzített méret. Egy szokásos blokkelemnél a <code>width: 50%</code> a befoglaló elem tartalmi szélességének felét jelenti. Ha a befoglaló szélessége 600 képpont, a megadott szélesség 300 képpont.</p>
+      <pre class="bg-dark text-light p-3 rounded"><code>.rogzitett { width: 180px; }
+.rugalmas { width: 50%; }</code></pre>
+      <p class="meretpelda rogzitett">Rögzített szélesség – 180 px</p>
+      <p class="meretpelda rugalmas">Rugalmas szélesség – 50%</p>
+      <p>Keskenyítsd a böngészőablakot, és figyeld meg a két keretet. Az alapértelmezett CSS-dobozmodellben a szegély és a belső térköz hozzáadódik a beállított tartalmi szélességhez. Emiatt egy keretes elem <code>width: 100%</code> mellett túlnyúlhat a befoglalóján.</p>
+
+      <h2 class="mt-4">2. Magasság és képarány</h2>
+      <p>A <code>height</code> a magasságot adja meg. Egy hosszabb bekezdés keskeny ablakban több sorba törik, így rögzített magasságnál kilóghat a szegélyből. Változó hosszúságú szövegnél hagyd meg az automatikus magasságot, vagy adj meg minimumot a <code>min-height</code> tulajdonsággal.</p>
+      <p>A következő szabály megengedi, hogy egy kép keskeny helyen összemenjen, és közben megőrzi a képarányát.</p>
+      <pre class="bg-dark text-light p-3 rounded"><code>img {
+  max-width: 100%;
+  height: auto;
+}</code></pre>
+
+      <h2 class="mt-4">3. Vezetett próba a Digitális műhelyben</h2>
+      <ol>
+        <li>Nyisd meg a <a href="../19_css_szegelyek/index.html">19. órai projekted</a> másolatát. A kezdőlap két bekezdéséhez adj külön <code>rogzitett</code>, illetve <code>rugalmas</code> osztályt. A meglévő attribútumokat és osztályokat tartsd meg.</li>
+        <li>Írd a két méretszabályt a közös <code>style.css</code> végére. A vesszővel elválasztott szelektorok ugyanazt a deklarációt kapják, így a következő keret mindkét bekezdésre érvényes.</li>
+      </ol>
+      <pre class="bg-dark text-light p-3 rounded"><code>.rogzitett, .rugalmas {
+  border: 2px solid #084298;
+}</code></pre>
+      <p>Próbáld ki széles és keskeny ablakban. Azonos szélességű ablaknál a százalékos doboz mérete akkor is változik, ha a befoglaló elem szélességét módosítod.</p>
+
+      <h2 class="mt-4">4. Önálló mini feladat – 10 perc</h2>
+      <ol>
+        <li>A rugalmas bekezdés szélessége legyen 75%, de legfeljebb 420 képpont. Használd a <code>max-width</code> tulajdonságot.</li>
+        <li>Próbáld ki rajta a <code>height: 30px</code> beállítást. Írj bele hosszabb szöveget, és keskenyítsd az ablakot. Figyeld meg, mi történik, majd töröld a rögzített magasságot.</li>
+        <li>Mentsd el az oldalt. A fejlesztőeszközökben jegyezd fel a rugalmas bekezdés számított szélességét két különböző ablakméretnél. Magyarázd meg, mikor számít a 75%, és mikor korlátozza a szélességet a 420 képpontos maximum.</li>
+      </ol>
+      <a class="btn btn-outline-secondary mt-3" href="../19_css_szegelyek/index.html">← 19. CSS-szegélyek</a>
+    </main>
+  </body>
+</html>

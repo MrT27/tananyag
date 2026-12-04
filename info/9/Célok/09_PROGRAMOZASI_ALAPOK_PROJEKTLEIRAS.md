@@ -110,6 +110,7 @@ Az elkészült tananyag:
 17. CSS-szelektorok – osztályok és azonosítók
 18. CSS – öröklődés és kaszkád
 19. CSS – szegélyek
+20. CSS – méretezés
 
 A 3–8. egységek közlekedés témájú példái a jelenségalapú tanulás hetéhez készültek. A 9. egységtől nem kötelező a közlekedési tematika.
 
@@ -188,8 +189,8 @@ Az alábbi eltéréseket a további fejlesztés során tudatosan kell kezelni:
 
 ### Közvetlenül következő HTML-anyagok
 
-1. Méretezés a Digitális műhely projektben.
-2. Belső és külső térköz, majd a dobozmodell.
+1. Belső és külső térköz a Digitális műhely projektben.
+2. A dobozmodell és a `box-sizing`.
 
 ### Későbbi, tanmenet szerinti blokkok
 
