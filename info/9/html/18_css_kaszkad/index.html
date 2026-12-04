@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>18. CSS – öröklődés és kaszkád</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+  </head>
+  <body>
+    <main class="container py-5">
+      <a class="btn btn-secondary mb-4" href="../index.html">Tartalomjegyzék</a>
+      <h1>18. CSS – öröklődés és kaszkád</h1>
+      <p class="lead">Milyen színű lesz egy bekezdés, ha a körülötte lévő rész és maga a bekezdés is kap szövegszínt?</p>
+
+      <h2 class="mt-4">1. Öröklődés</h2>
+      <p>A <code>color</code> öröklődő tulajdonság. Ha a bekezdéshez nem tartozik saját szövegszín, a szülőelem színét használja. A <code>background-color</code> alapból nem öröklődik. A szülő háttere átlátszó gyereke mögött ettől még látszhat.</p>
+      <pre class="bg-dark text-light p-3 rounded"><code>&lt;section class="muhely"&gt;
+  &lt;p&gt;A műhely minden héten vár.&lt;/p&gt;
+  &lt;p class="ajanlott" id="kovetkezo"&gt;Pénteken webfejlesztés.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+      <pre class="bg-dark text-light p-3 rounded"><code>.muhely {
+  color: #146c43;
+}</code></pre>
+      <p>Ebben a példában mindkét bekezdés zöld. Ha a második bekezdés saját színt kap, akkor azt fogja használni.</p>
+
+      <h2 class="mt-4">2. Kaszkád és specificitás</h2>
+      <p>A kaszkád dönti el, melyik beállítás érvényesüljön, ha több szabály ugyanazt a tulajdonságot állítja ugyanazon az elemen. Az alábbi egyszerű példákban minden szabály ugyanabban a külső stíluslapban van.</p>
+      <ol>
+        <li>Egyetlen egyszerű szelektor esetén az azonosító erősebb az osztálynál, az osztály pedig az elemszelektornál. Ezt az erősséget nevezzük specificitásnak.</li>
+        <li>Ha két szabály egyformán erős, és a kaszkád korábbi szempontjai szerint is egyenrangúak, a későbbi deklaráció érvényesül.</li>
+      </ol>
+      <pre class="bg-dark text-light p-3 rounded"><code>#kovetkezo { color: #842029; }
+.ajanlott { color: #084298; }
+.ajanlott { color: #59359a; }</code></pre>
+      <p>A pénteki program szövege bordó, mert az azonosítószelektor erősebb. Ha leveszed az <code>id</code> attribútumot, a szöveg lila lesz, mert a két osztályszabály közül a második áll később.</p>
+
+      <h2 class="mt-4">3. Vezetett próba a Digitális műhelyben</h2>
+      <ol>
+        <li>Nyisd meg a <a href="../17_css_szelektorok/index.html">17. órai projekted</a> másolatát VS Code-ban. A kezdőlapon az időpontot közlő bekezdésnek legyen <code>id="kovetkezo"</code> azonosítója és a meglévő <code>kiemelt</code> mellett <code>ajanlott</code> osztálya is.</li>
+        <li>Írd a fenti három színszabályt a <code>style.css</code> végére. Frissítsd az oldalt, és ellenőrizd a bekezdés színét.</li>
+        <li>A böngésző fejlesztőeszközeiben válaszd ki a bekezdést. A Stílusok panelen keresd meg a színre vonatkozó áthúzott deklarációkat. Kapcsold ki ideiglenesen a nyertes deklarációt, és figyeld meg, melyik veszi át a helyét.</li>
+      </ol>
+
+      <h2 class="mt-4">4. Önálló mini feladat – 10 perc</h2>
+      <ol>
+        <li>A kezdőlap <code>main</code> elemének adj zöld szövegszínt. Ellenőrizd egy olyan bekezdésen, amelynek nincs külön színbeállítása.</li>
+        <li>Cseréld fel a két új <code>.ajanlott</code> szabály sorrendjét. Ellenőrizd mindkét oldalon az ajánlott elemeket, és magyarázd meg, miért bordó továbbra is az időpont.</li>
+        <li>A stíluslap végén adj új szövegszínt az időpontnak egy újabb <code>#kovetkezo</code> szabállyal. Mentsd a projektet, és írd le egy-egy mondatban, hogy a három lépésben mi döntött a színről.</li>
+      </ol>
+      <p><strong>Ellenőrzés:</strong> ha a sorrend felcserélése után sem változik egy elem színe, ellenőrizd a fejlesztőeszközökben, van-e rá erősebb szabály. Ha a szülő színe nem látszik a gyereken, keresd meg a gyerek saját színbeállítását.</p>
+      <a class="btn btn-outline-secondary mt-3" href="../17_css_szelektorok/index.html">← 17. CSS-szelektorok</a>
+    </main>
+  </body>
+</html>
