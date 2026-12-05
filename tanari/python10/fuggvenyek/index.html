@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Függvények · tanári tananyag · 10. évfolyam</title>
+<style>body{font:17px/1.58 system-ui,sans-serif;color:#17283b;background:#f4f7fa;margin:0}main{max-width:900px;margin:auto;padding:28px 20px 60px}h1,h2,h3,h4{line-height:1.2}section{margin-top:42px;border-top:2px solid #b9c9d6}article,aside,nav{background:white;border:1px solid #d5e0e8;border-radius:8px;padding:12px 18px;margin-block:14px}pre{overflow:auto;background:#182b3c;color:#f5f8fa;border-radius:6px;padding:12px}a,summary{color:#145879}summary{cursor:pointer}h4{margin-top:.5rem}li+li{margin-top:.25rem}</style></head>
+<body><main><p>10. évfolyam · Python · tanári változat</p><h1>Függvények</h1><p>Hat 45 perces óra. A csoport ismert elágazásokból, ciklusokból és listás programozási tételekből épít önállóan tesztelhető függvényeket. A közös történet egy iskolarádió műsorának összeállítása.</p>
+<nav aria-label="Órák"><ol><li><a href="#ora1">Meghívás, paraméter, ismétlés</a></li><li><a href="#ora2">Visszatérési érték és újrafelhasználás</a></li><li><a href="#ora3">Elágazás, határeset és szöveg</a></li><li><a href="#ora4">Listák feldolgozása függvényben</a></li><li><a href="#ora5">Keresés és párhuzamos listák</a></li><li><a href="#ora6">Önálló alkalmazás és miniprojekt</a></li></ol><p><a href="#ertekeles">Értékelés</a> · <a href="#forras">Források és feldolgozásuk</a> · <a href="fuggvenyek_megoldasok.py">Futtatható megoldások</a></p></nav>
+<aside><h2>Felkészülés és szintfelmérés</h2><p>Készülj üres Python-fájllal és olyan környezettel, amelyben a diákok több próbahívást futtathatnak. Az első óra elején kérd, hogy mondják meg a <code>len(["Hírek", "Sport"])</code> értékét, és nevezzék meg a lista első elemének indexét. Várt válasz: 2 és 0. Ha a kettő keveredik, a listás óra előtt vegyetek át egy rövid indexnyomkövetést.</p><p>Az órák elején vetítsd ki csak a mintát. Az önálló feladatnál előbb kérj becslést a kimenetre, majd mutasd az első segítséget. A teljes megoldásokat az órai megbeszéléshez használd. A 30 feladatból a ráadásokkal együtt válogathatsz a csoport tempója szerint.</p></aside>
+<section id="ora1"><h2>1. óra · Meghívás, paraméter, ismétlés</h2><p><strong>Cél.</strong> A diák meg tudja mutatni, melyik sor definiál és melyik hív, és ugyanazt a függvényt két különböző argumentummal használja.</p><p><strong>Időbeosztás.</strong> 5 perc előrejelzés · 12 perc közös nyomkövetés · 18 perc 1–4. feladat · 5 perc páros összevetés · 5 perc kilépőkártya. Az 5. feladat ráadás.</p><h3>Közös táblai példa</h3><p>Írjuk fel a táblára a három azonos rádiós bejelentést. Tegyük a közös műveletet egy függvénybe. A hívások előtt álljunk meg és kérdezzük meg, mi jelent meg eddig. Ezután az állandó szöveg helyére kerüljön a műsor címe. Az első hívásnál írjuk fel a táblára a cím aktuális értékét, a másodiknál cseréljük le.</p><pre><code>def bemond(cim):
+    print(f"Következik: {cim}")
+
+bemond("Reggeli hírek")
+bemond("Sportpercek")</code></pre><p><strong>Gyakori elakadás.</strong> A behúzott hívás véletlenül a törzsbe kerülhet. A táblán jelöljük külön a törzs és a főprogram kezdőoszlopát.</p><h3>Gyakorlás</h3><article id="f1"><h4>1. Adásjel</h4><p>Írja ki egyszer az „Adásban” szót.</p><p><code>adasjel()</code></p><pre><code>adasjel()
+# Várt kimenet
+# Adásban</code></pre><details><summary>Tanári segítség és megoldás</summary><p>A hívást a definíció alá írd.</p><pre><code>def adasjel():
+    print("Adásban")</code></pre></details></article>
+<article id="f2"><h4>2. Kétszeri hívás</h4><p>Hívja meg az 1. feladatot kétszer, két külön sorban.</p><p><code>ket_jelzes()</code></p><pre><code>ket_jelzes()
+# Várt kimenet
+# Adásban
+# Adásban</code></pre><details><summary>Tanári segítség és megoldás</summary><p>A kész adásjel nevét használd a törzsben.</p><pre><code>def ket_jelzes():
+    adasjel()
+    adasjel()</code></pre></details></article>
+<article id="f3"><h4>3. Műsorcím</h4><p>Írja ki „Műsor: ” előtaggal a címet.</p><p><code>musorcim(cim)</code></p><pre><code>musorcim("Hírek")
+# Várt kimenet
+# Műsor: Hírek</code></pre><details><summary>Tanári segítség és megoldás</summary><p>A cím legyen a zárójelben, a fix előtag kívül.</p><pre><code>def musorcim(cim):
+    print(f"Műsor: {cim}")</code></pre></details></article>
+<article id="f4"><h4>4. Műsorcsík</h4><p>Írja ki egy sorban a jelet a megadott darabszámban. A darab lehet 0.</p><p><code>csik(jel, darab)</code></p><pre><code>csik("=", 3)
+# Várt kimenet
+# ===</code></pre><details><summary>Tanári segítség és megoldás</summary><p>A szöveg szorzása üres szöveget is adhat.</p><pre><code>def csik(jel, darab):
+    print(jel * darab)</code></pre></details></article>
+<article id="f5"><h4>5. Sorszámozott ismétlés</h4><p>Írja ki a címet annyi sorba, ahány ismétlést kérünk. A sorszám 1-től indul.</p><p><code>ismetles(cim, darab)</code></p><pre><code>ismetles("Sport", 2)
+# Várt kimenet
+# 1. Sport
+# 2. Sport</code></pre><details><summary>Tanári segítség és megoldás</summary><p>A range felső határa kizárt.</p><pre><code>def ismetles(cim, darab):
+    for i in range(1, darab + 1):
+        print(f"{i}. {cim}")</code></pre></details></article><aside><strong>Kilépőkártya.</strong> Írj egy hívást, amely a «Következik: Időjárás» sort eredményezi. Várt válasz: bemond('Időjárás').</aside></section>
+<section id="ora2"><h2>2. óra · Visszatérési érték és újrafelhasználás</h2><p><strong>Cél.</strong> A diák külön tudja választani a kiszámított értéket a megjelenítéstől, és egy másik számításban használja az eredményt.</p><p><strong>Időbeosztás.</strong> 5 perc ismétlés · 12 perc közös kísérlet · 18 perc 6–9. feladat · 5 perc megbeszélés · 5 perc kilépőkártya. A 10. feladat ráadás.</p><h3>Közös táblai példa</h3><p>A műsor hosszát először írasd ki a függvényben, majd próbáljátok hozzáadni egy jelzés idejét a hívás eredményéhez. Az eredmény None, az összeadás TypeError. Ezután a csoport mondja meg, melyik sorba kerüljön a return, és hol maradjon a kiírás.</p><pre><code>def adas_hossza(perc, mp):
+    return perc * 60 + mp
+
+hossz = adas_hossza(2, 15)
+print(hossz)       # 135
+print(hossz + 5)   # 140</code></pre><p><strong>Gyakori elakadás.</strong> Ha a diák a függvényen belül kér be vagy ír ki számot, kérj tőle két próbahívást különböző adatokkal. Így látszik, melyik feladat a hívóé.</p><h3>Gyakorlás</h3><article id="f6"><h4>6. Percből másodperc</h4><p>Adja vissza a percek hosszát másodpercben.</p><p><code>perc_mp(perc)</code></p><pre><code>perc_mp(3)
+# Várt visszatérési érték
+# 180</code></pre><details><summary>Tanári segítség és megoldás</summary><p>Írd fel, hány másodperc 1 perc.</p><pre><code>def perc_mp(perc):
+    return perc * 60</code></pre></details></article>
+<article id="f7"><h4>7. Teljes hossz</h4><p>Adja vissza a percek és másodpercek együttes hosszát. Használja a 6. függvényt.</p><p><code>teljes_mp(perc, mp)</code></p><pre><code>teljes_mp(2, 15)
+# Várt visszatérési érték
+# 135</code></pre><details><summary>Tanári segítség és megoldás</summary><p>A korábbi hívás eredményéhez adj hozzá.</p><pre><code>def teljes_mp(perc, mp):
+    return perc_mp(perc) + mp</code></pre></details></article>
+<article id="f8"><h4>8. Ismétlések ideje</h4><p>Számítsa ki az egyforma hosszú bejátszások összidejét.</p><p><code>ismetelt_ido(hossz, darab)</code></p><pre><code>ismetelt_ido(25, 4)
+# Várt visszatérési érték
+# 100</code></pre><details><summary>Tanári segítség és megoldás</summary><p>A hossz ugyanannyi minden ismétlésnél.</p><pre><code>def ismetelt_ido(hossz, darab):
+    return hossz * darab</code></pre></details></article>
+<article id="f9"><h4>9. Rádiós blokk</h4><p>Adja vissza az ismétlések teljes idejét és az utánuk egyszer következő szünetet együtt. Használja a 8. függvényt.</p><p><code>blokkido(hossz, darab, szunet)</code></p><pre><code>blokkido(25, 4, 10)
+# Várt visszatérési érték
+# 110</code></pre><details><summary>Tanári segítség és megoldás</summary><p>A szünetet egyszer add hozzá.</p><pre><code>def blokkido(hossz, darab, szunet):
+    return ismetelt_ido(hossz, darab) + szunet</code></pre></details></article>
+<article id="f10"><h4>10. Print-hiba javítása</h4><p>A hibás függvénytörzs print(hossz + 5). Javítsd, hogy a hívás eredményéhez további 10 másodpercet lehessen hozzáadni.</p><p><code>jelzessel(hossz)</code></p><pre><code>jelzessel(20) + 10
+# Várt visszatérési érték
+# 35</code></pre><details><summary>Tanári segítség és megoldás</summary><p>Nézd meg a hívás értékét változóba mentve.</p><pre><code>def jelzessel(hossz):
+    return hossz + 5</code></pre></details></article><aside><strong>Kilépőkártya.</strong> Mi kerül a hossz változóba, ha a return helyére print kerül? Várt válasz: None, miközben a 135 megjelenik.</aside></section>
+<section id="ora3"><h2>3. óra · Elágazás, határeset és szöveg</h2><p><strong>Cél.</strong> A diák minden bemeneti ághoz megfelelő eredményt rendel, és határértékeket választ tesztelésre.</p><p><strong>Időbeosztás.</strong> 5 perc határérték-szavazás · 12 perc közös nyomkövetés · 18 perc 11–14. feladat · 5 perc páros ellenőrzés · 5 perc kilépőkártya. A 15. feladat ráadás.</p><h3>Közös táblai példa</h3><p>A műsorban 180 másodperc fér egy blokkba. Írjuk fel a 179, 180, 181 bemenetet, és döntsünk előbb szavakkal. A címazonosításnál ezután használjuk a már ismert lower metódust. Mondassuk ki, mi történik az üres bemenettel.</p><pre><code>def belefer(hossz, keret):
+    if hossz &lt;= keret:
+        return True
+    return False
+
+print(belefer(180, 180))  # True
+print(belefer(181, 180))  # False</code></pre><p><strong>Gyakori elakadás.</strong> Ha csak az egyik ág tér vissza, próbáljátok ki a másik ágat külön. Ha a 180 hibás, a feltétel relációját vizsgáljátok.</p><h3>Gyakorlás</h3><article id="f11"><h4>11. Hosszúság ellenőrzése</h4><p>Adj vissza logikai értéket. A kerettel pontosan egyező hossz is belefér.</p><p><code>belefer(hossz, keret)</code></p><pre><code>belefer(180, 180)
+# Várt visszatérési érték
+# True</code></pre><details><summary>Tanári segítség és megoldás</summary><p>Próbáld ki egyenlő adatokkal is.</p><pre><code>def belefer(hossz, keret):
+    return hossz &lt;= keret</code></pre></details></article>
+<article id="f12"><h4>12. Cím egységesítése</h4><p>A strip és lower segítségével távolítsd el a szélső szóközöket és alakítsd kisbetűssé a címet.</p><p><code>normalizalt_cim(cim)</code></p><pre><code>normalizalt_cim("  HÍREK ")
+# Várt visszatérési érték
+# "hírek"</code></pre><details><summary>Tanári segítség és megoldás</summary><p>Mutasd meg a különbséget egy szélső szóközzel.</p><pre><code>def normalizalt_cim(cim):
+    return cim.strip().lower()</code></pre></details></article>
+<article id="f13"><h4>13. Azonos címek</h4><p>A 12. függvénnyel hasonlítsd össze a címeket. Ha bármelyik üres az átalakítás után, adj vissza False értéket.</p><p><code>azonos_cim(elso, masodik)</code></p><pre><code>azonos_cim(" Hírek", "HÍREK ")
+# Várt visszatérési érték
+# True</code></pre><details><summary>Tanári segítség és megoldás</summary><p>Először vizsgáld az ürességet.</p><pre><code>def azonos_cim(elso, masodik):
+    a = normalizalt_cim(elso)
+    b = normalizalt_cim(masodik)
+    if not a or not b:
+        return False
+    return a == b</code></pre></details></article>
+<article id="f14"><h4>14. Státusz</h4><p>A 11. függvénnyel döntsd el, hogy a válasz „Belefér” vagy „Túl hosszú”.</p><p><code>musor_statusz(hossz, keret)</code></p><pre><code>musor_statusz(181, 180)
+# Várt visszatérési érték
+# "Túl hosszú"</code></pre><details><summary>Tanári segítség és megoldás</summary><p>A segédfüggvény logikai eredménye az if feltétele.</p><pre><code>def musor_statusz(hossz, keret):
+    if belefer(hossz, keret):
+        return "Belefér"
+    return "Túl hosszú"</code></pre></details></article>
+<article id="f15"><h4>15. Maradék idő</h4><p>Számítsd ki a maradékot. Ha a blokk túllépi a keretet, adj vissza 0-t.</p><p><code>maradek_ido(keret, hossz)</code></p><pre><code>maradek_ido(120, 150)
+# Várt visszatérési érték
+# 0</code></pre><details><summary>Tanári segítség és megoldás</summary><p>Próbáld ki a pontosan kitöltött keretet.</p><pre><code>def maradek_ido(keret, hossz):
+    if hossz &gt; keret:
+        return 0
+    return keret - hossz</code></pre></details></article><aside><strong>Kilépőkártya.</strong> Adj három tesztet a 60 másodperces határhoz. Várt válasz: 59/60/61 másodperc, True/True/False.</aside></section>
+<section id="ora4"><h2>4. óra · Listák feldolgozása függvényben</h2><p><strong>Cél.</strong> A diák értéket és új listát is visszaad, és indokolja a return behúzását.</p><p><strong>Időbeosztás.</strong> 5 perc programozási tétel ismétlése · 12 perc közös táblázat · 18 perc 16–19. feladat · 5 perc hibajavítás · 5 perc kilépőkártya. A 20. feladat ráadás.</p><h3>Közös táblai példa</h3><p>Írjuk fel a 90, 185, 120 hosszakat. Minden lépéshez legyen aktuális elem, feltétel és számláló. Az első elem után kérdezzük meg, megvan-e már a teljes eredmény. Ezután ugyanebből a döntésből készítsünk válogatott listát.</p><pre><code>def rovidek_szama(idok, keret):
+    darab = 0
+    for ido in idok:
+        if ido &lt;= keret:
+            darab += 1
+    return darab
+
+print(rovidek_szama([90, 185, 120], 120))  # 2</code></pre><p><strong>Gyakori elakadás.</strong> A ciklusba csúszott return az első elem után leáll. A [185, 90, 120] bemenet ezt gyorsan láthatóvá teszi. Üres listánál a darabszám 0, az átlaghoz külön megállapodás kell.</p><h3>Gyakorlás</h3><article id="f16"><h4>16. Összidő</h4><p>A for ciklussal összegzett műsorhosszt add vissza. Üres listánál 0 az összeg.</p><p><code>osszes_ido(idok)</code></p><pre><code>osszes_ido([90, 185, 120])
+# Várt visszatérési érték
+# 395</code></pre><details><summary>Tanári segítség és megoldás</summary><p>Nulláról induljon a gyűjtőváltozó.</p><pre><code>def osszes_ido(idok):
+    osszeg = 0
+    for ido in idok:
+        osszeg += ido
+    return osszeg</code></pre></details></article>
+<article id="f17"><h4>17. Megszámlálás</h4><p>Számold meg, hány hossz fér bele egyenként a keretbe. Használd a 11. függvényt.</p><p><code>rovidek_szama(idok, keret)</code></p><pre><code>rovidek_szama([90, 185, 120], 120)
+# Várt visszatérési érték
+# 2</code></pre><details><summary>Tanári segítség és megoldás</summary><p>A számláló csak találatnál nő.</p><pre><code>def rovidek_szama(idok, keret):
+    darab = 0
+    for ido in idok:
+        if belefer(ido, keret):
+            darab += 1
+    return darab</code></pre></details></article>
+<article id="f18"><h4>18. Átlag</h4><p>Az átlaghoz használd a sum() / len() kifejezést. Üres listára adj vissza None-t.</p><p><code>atlag_ido(idok)</code></p><pre><code>atlag_ido([60, 90])
+# Várt visszatérési érték
+# 75.0</code></pre><details><summary>Tanári segítség és megoldás</summary><p>A len lehet 0. Az osztás elé kerüljön a feltétel.</p><pre><code>def atlag_ido(idok):
+    if not idok:
+        return None
+    return sum(idok) / len(idok)</code></pre></details></article>
+<article id="f19"><h4>19. Kiválogatás</h4><p>Add vissza a keretbe férő hosszakat új listában, eredeti sorrendben. Használd a 11. függvényt.</p><p><code>rovidek(idok, keret)</code></p><pre><code>rovidek([90, 185, 120], 120)
+# Várt visszatérési érték
+# [90, 120]</code></pre><details><summary>Tanári segítség és megoldás</summary><p>Minden megfelelő elemet append-del adj az új listához.</p><pre><code>def rovidek(idok, keret):
+    eredmeny = []
+    for ido in idok:
+        if belefer(ido, keret):
+            eredmeny.append(ido)
+    return eredmeny</code></pre></details></article>
+<article id="f20"><h4>20. Eldöntés</h4><p>Az első túl hosszú elemnél térj vissza True-val. Ha egyet sem találsz, adj vissza False-t.</p><p><code>van_tul_hosszu(idok, keret)</code></p><pre><code>van_tul_hosszu([90, 185, 120], 120)
+# Várt visszatérési érték
+# True</code></pre><details><summary>Tanári segítség és megoldás</summary><p>A False csak a teljes bejárás után következhet.</p><pre><code>def van_tul_hosszu(idok, keret):
+    for ido in idok:
+        if not belefer(ido, keret):
+            return True
+    return False</code></pre></details></article><aside><strong>Kilépőkártya.</strong> Mikor lehet egy keresőfüggvényben a return a ciklus belsejében? Várt válasz: amikor megtaláltuk az első megfelelő elemet.</aside></section>
+<section id="ora5"><h2>5. óra · Keresés és párhuzamos listák</h2><p><strong>Cél.</strong> A diák külön kezeli az első találat indexét és a hiányzó találatot, majd az indexszel másik listából olvas.</p><p><strong>Időbeosztás.</strong> 5 perc indexismétlés · 12 perc közös asztali nyomkövetés · 18 perc 21–24. feladat · 5 perc határesetek · 5 perc kilépőkártya. A 25. feladat ráadás.</p><h3>Közös táblai példa</h3><p>Írjunk egymás alá három címet és három hosszt. A 0. helyen legyen a keresett cím. Teszteljünk azonos címeket és egy hiányzó címet is. Külön mutassuk meg a keresés eredményét és a párhuzamos listából olvasott értéket.</p><pre><code>def keres_helyet(cimek, cim):
+    for i in range(len(cimek)):
+        if cimek[i] == cim:
+            return i
+    return None
+
+hely = keres_helyet(["Hírek", "Sport"], "Hírek")
+if hely is not None:
+    print([85, 180][hely])  # 85</code></pre><p><strong>Gyakori elakadás.</strong> A 0 érvényes index, de az if hely feltételben hamisnak számít. A hiány jelölése itt None. A párhuzamos listák azonos hosszúságát előfeltételként mondjuk ki.</p><h3>Gyakorlás</h3><article id="f21"><h4>21. Első találat</h4><p>Pontos egyezéssel add vissza az első indexet, hiányzó címnél None-t.</p><p><code>elso_cimhely(cimek, cim)</code></p><pre><code>elso_cimhely(["Hírek", "Sport", "Hírek"], "Hírek")
+# Várt visszatérési érték
+# 0</code></pre><details><summary>Tanári segítség és megoldás</summary><p>A találatnál az indexet add vissza.</p><pre><code>def elso_cimhely(cimek, cim):
+    for i in range(len(cimek)):
+        if cimek[i] == cim:
+            return i
+    return None</code></pre></details></article>
+<article id="f22"><h4>22. Műsor hossza</h4><p>A 21. függvénnyel keresd meg a címet, majd add vissza a hozzá tartozó időt. Ha nincs találat, az eredmény None.</p><p><code>cim_hossza(cimek, idok, cim)</code></p><pre><code>cim_hossza(["Hírek", "Sport"], [85, 180], "Hírek")
+# Várt visszatérési érték
+# 85</code></pre><details><summary>Tanári segítség és megoldás</summary><p>Az első helyet külön teszteld.</p><pre><code>def cim_hossza(cimek, idok, cim):
+    hely = elso_cimhely(cimek, cim)
+    if hely is None:
+        return None
+    return idok[hely]</code></pre></details></article>
+<article id="f23"><h4>23. Keresés eltérő írásmóddal</h4><p>A 13. függvénnyel hasonlítsd össze a címeket. Az első megfelelő indexet add vissza, hiány esetén None-t.</p><p><code>cimhely_egysegesen(cimek, cim)</code></p><pre><code>cimhely_egysegesen(["Hírek", "Sport"], " SPORT ")
+# Várt visszatérési érték
+# 1</code></pre><details><summary>Tanári segítség és megoldás</summary><p>Mindkét címet az összehasonlítást végző segédfüggvény kapja meg.</p><pre><code>def cimhely_egysegesen(cimek, cim):
+    for i in range(len(cimek)):
+        if azonos_cim(cimek[i], cim):
+            return i
+    return None</code></pre></details></article>
+<article id="f24"><h4>24. Minimum helye</h4><p>Ciklussal keresd meg a minimum első indexét. Üres listánál az eredmény None.</p><p><code>min_hely(idok)</code></p><pre><code>min_hely([85, 60, 60])
+# Várt visszatérési érték
+# 1</code></pre><details><summary>Tanári segítség és megoldás</summary><p>Holtversenyben csak szigorúan kisebb érték frissíthet.</p><pre><code>def min_hely(idok):
+    if not idok:
+        return None
+    hely = 0
+    for i in range(1, len(idok)):
+        if idok[i] &lt; idok[hely]:
+            hely = i
+    return hely</code></pre></details></article>
+<article id="f25"><h4>25. A legrövidebb műsor</h4><p>A 24. függvénnyel keresd meg a legrövidebb műsor címét. Üres lista esetén adj vissza None-t.</p><p><code>legrovidebb_cim(cimek, idok)</code></p><pre><code>legrovidebb_cim(["Hírek", "Sport"], [85, 180])
+# Várt visszatérési érték
+# "Hírek"</code></pre><details><summary>Tanári segítség és megoldás</summary><p>Az érték helyett a párhuzamos cím kell.</p><pre><code>def legrovidebb_cim(cimek, idok):
+    hely = min_hely(idok)
+    if hely is None:
+        return None
+    return cimek[hely]</code></pre></details></article><aside><strong>Kilépőkártya.</strong> Miért veszne el az első elem if hely feltétellel? Várt válasz: az első index 0, amelyet az if hamisként értékel.</aside></section>
+<section id="ora6"><h2>6. óra · Önálló alkalmazás és miniprojekt</h2><p><strong>Cél.</strong> A diák több rövid függvényt kapcsol össze egy rádiós műsorjelentésben, és célzott tesztekkel támasztja alá a működést.</p><p><strong>Időbeosztás.</strong> 5 perc tervezés · 10 perc 26–27. feladat · 20 perc 28–29. feladat · 5 perc páros teszt · 5 perc értékelés. A 30. feladat választható átvitel.</p><h3>Közös táblai példa</h3><p>A táblán induljunk ki a kész jelentésből. Húzzuk alá az összidőt és a legrövidebb címet, majd rendeljük melléjük a már megírt függvényeket. Mielőtt kódolnak, a párok mondjanak egy üres és egy holtversenyes példát a várt kimenettel.</p><pre><code>def mintajelentes(cimek, idok):
+    if not idok:
+        return "Nincs műsor."
+    cim = legrovidebb_cim(cimek, idok)
+    return f"Legrövidebb műsor: {cim}"
+
+# A legrovidebb_cim a 25. feladatban szerepel.</code></pre><p><strong>Gyakori elakadás.</strong> Ha egy hosszú függvény számol és kiír, húzassuk alá benne a külön adatokat előállító kódrészeket. Kérjük ezek egyikének korábbi függvényhívással való kiváltását.</p><h3>Gyakorlás</h3><article id="f26"><h4>26. Idő kijelzése</h4><p>Nemnegatív másodpercből adj vissza perc:másodperc formájú szöveget. A másodperc legyen kétjegyű.</p><p><code>ido_szoveg(mp)</code></p><pre><code>ido_szoveg(125)
+# Várt visszatérési érték
+# "2:05"</code></pre><details><summary>Tanári segítség és megoldás</summary><p>Az egész osztás adja a percet, a maradék a másodpercet. A :02d két számjegyre egészít ki.</p><pre><code>def ido_szoveg(mp):
+    perc = mp // 60
+    maradek = mp % 60
+    return f"{perc}:{maradek:02d}"</code></pre></details></article>
+<article id="f27"><h4>27. Keretállapot</h4><p>Ha az idő legfeljebb a keret, „Marad: ”, egyébként „Túllépés: ” előtaggal formázd a különbséget. Használd a 26. függvényt.</p><p><code>keret_szoveg(ido, keret)</code></p><pre><code>keret_szoveg(270, 240)
+# Várt visszatérési érték
+# "Túllépés: 0:30"</code></pre><details><summary>Tanári segítség és megoldás</summary><p>Először az ág, utána a különbség formázása.</p><pre><code>def keret_szoveg(ido, keret):
+    if belefer(ido, keret):
+        return f"Marad: {ido_szoveg(keret - ido)}"
+    return f"Túllépés: {ido_szoveg(ido - keret)}"</code></pre></details></article>
+<article id="f28"><h4>28. Műsorjelentés</h4><p>Add vissza az összidőt, a legrövidebb címet és a keretállapotot egy sorban a minta szerint. Használd a 16., 25., 26. és 27. függvényt. Üres listákra a szöveg „Nincs műsor.”.</p><p><code>musorjelentes(cimek, idok, keret)</code></p><pre><code>musorjelentes(["Hírek", "Sport"], [85, 180], 300)
+# Várt visszatérési érték
+# "Összidő: 4:25; legrövidebb: Hírek; Marad: 0:35"</code></pre><details><summary>Tanári segítség és megoldás</summary><p>Két adat számítását szervezd két helyi változóba.</p><pre><code>def musorjelentes(cimek, idok, keret):
+    if not idok:
+        return "Nincs műsor."
+    ido = osszes_ido(idok)
+    cim = legrovidebb_cim(cimek, idok)
+    return f"Összidő: {ido_szoveg(ido)}; legrövidebb: {cim}; {keret_szoveg(ido, keret)}"</code></pre></details></article>
+<article id="f29"><h4>29. Próbák a miniprojekthez</h4><p>Írj három ellenőrzést a 28. feladathoz: üres műsor, két azonos hossz pontos időkerettel, és egy másodperces túllépés. Az assert sor hibát jelez, ha az egyenlőség hamis.</p><p><code>jelentes_probak()</code></p><pre><code>jelentes_probak()
+# Várt visszatérési érték
+# None</code></pre><details><summary>Tanári segítség és megoldás</summary><p>Minden próba másik viselkedést vizsgáljon.</p><pre><code>def jelentes_probak():
+    assert musorjelentes([], [], 60) == "Nincs műsor."
+    assert musorjelentes(["A", "B"], [30, 30], 60) == "Összidő: 1:00; legrövidebb: A; Marad: 0:00"
+    assert musorjelentes(["A"], [61], 60) == "Összidő: 1:01; legrövidebb: A; Túllépés: 0:01"</code></pre></details></article>
+<article id="f30"><h4>30. Átvitel a Bolygók adataira</h4><p>Az első maximum indexével add vissza a legtöbb holddal rendelkező bolygót. Üres listánál None. A 24–25. feladat logikáját vidd át új adatokra.</p><p><code>legtobb_holdu_bolygo(nevek, holdak)</code></p><pre><code>legtobb_holdu_bolygo(["Mars", "Jupiter", "Szaturnusz"], [2, 79, 82])
+# Várt visszatérési érték
+# "Szaturnusz"</code></pre><details><summary>Tanári segítség és megoldás</summary><p>A minimumkeresésben cseréld a reláció irányát.</p><pre><code>def legtobb_holdu_bolygo(nevek, holdak):
+    if not holdak:
+        return None
+    hely = 0
+    for i in range(1, len(holdak)):
+        if holdak[i] &gt; holdak[hely]:
+            hely = i
+    return nevek[hely]</code></pre></details></article><aside><strong>Kilépőkártya.</strong> Nevezz meg egy tesztet, amely a holtversenyt ellenőrzi. Példa: két egyforma rövid műsornál az első cím jelenik meg.</aside></section>
+<section id="ertekeles"><h2>Értékelés és továbblépés</h2><p>A 28–29. feladat együttesen 10 ponttal értékelhető. Érdemes ugyanezt a felosztást használni páros visszajelzéshez is.</p><ul><li>2 pont a függvény aláírásáért és a visszaadott szövegért.</li><li>3 pont a korábbi függvények helyes alkalmazásáért: összidő, legrövidebb cím, keretállapot.</li><li>2 pont a minta szerinti formázásért és az üres bemenet kezeléséért.</li><li>3 pont az üres, holtversenyes és túllépéses próbáért, esetenként 1 pont.</li></ul><p>Ha a visszaadott érték és a kiírás még keveredik, térjetek vissza a 10. feladathoz. Hibás első találatnál a 21–22. feladat páros tesztjét ismételjétek meg. Az önállóan dolgozók a 30. feladatban új adatokra viszik át az algoritmust.</p><p>Tanári követéshez a 29. feladatnál az <code>assert</code> opcionális forma. Három külön próbahívás és a várt értékek indoklása is megfelel.</p></section>
+<section id="forras"><h2>Átnézett források és felhasználásuk</h2><ul><li>A paraméter nélküli, majd paraméteres kiírás fokozata. Az 1–5. saját példái ugyanazt a rádiós műveletet bővítik ismétléssel és sorszámozással. <a href="https://programming-25.mooc.fi/part-3/4-defining-functions/">Helsinki Egyetem · Defining functions</a></li>
+<li>A Line feladatban egy rövid paraméterezett kiírás, a Same characters feladatnál határesetek és logikai eredmény, a fejezetben közvetlen print–return összevetés szerepel. Ezeket a 4., 10–15. feladat formájához használtam. <a href="https://programming-25.mooc.fi/part-4/2-more-functions/">Helsinki Egyetem · More functions</a></li>
+<li>A List of stars listaparamétert és bejárást kapcsol össze. A szélsőértékes rész a legjobb addigi elem követését mutatja. A 16–20. feladatban a ciklus és a visszatérés helye, a 24–25. feladatban az index megőrzése kap hangsúlyt. <a href="https://programming-25.mooc.fi/part-4/4-definite-iteration/">Helsinki Egyetem · Definite iteration</a></li>
+<li>A kisbetűs átalakítást a 12–13. feladat címkeresésbe ágyazza. A szövegművelet eredménye külön felhasználható. <a href="https://cs50.harvard.edu/python/psets/0/indoor/">Harvard CS50P · Indoor Voice</a></li>
+<li>A főprogram két konvertáló függvény eredményét használja. A 6–10. és 26–28. feladat hasonlóan választja szét a számítást, a formázást és a felhasználást. <a href="https://cs50.harvard.edu/python/psets/0/tip/">Harvard CS50P · Tip Calculator</a></li>
+<li>Külön eseteken ellenőriz egy kis függvényt. A 29. feladat ezt egyszerű assert sorokra szűkíti és a műsorjelentésre alkalmazza. <a href="https://cs50.harvard.edu/python/psets/5/test_twttr/">Harvard CS50P · Testing my twttr</a></li>
+<li>Kisebb időszámításokból épít összesítő függvényt. A 6–9. feladat ugyanezt az építkezést követi saját adásidős feladatokkal. <a href="https://exercism.org/tracks/python/exercises/guidos-gorgeous-lasagna">Exercism · Guido’s Gorgeous Lasagna</a></li>
+<li>A definíció, a meghívás, a lokális változó és a visszatérési érték szakmai ellenőrzéséhez. <a href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions">Python dokumentáció · Defining Functions</a></li></ul></section></main></body></html>
