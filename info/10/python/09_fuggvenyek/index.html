@@ -192,11 +192,33 @@ print(f"A szám osztóinak száma: {osztok_szama(szam)}")</code></pre>
       <h2 class="mt-5" id="gyakorlas">Gyakorlás · 28 feladat</h2>
 
 <nav aria-label="Témakörök"><ol><li><a href="#blokk-1">Definiálás és meghívás</a></li><li><a href="#blokk-2">Paraméterek és visszatérési érték</a></li><li><a href="#blokk-3">Elágazás és hibajavítás</a></li><li><a href="#blokk-4">Listák és programozási tételek</a></li><li><a href="#blokk-5">Zenei toplista és autóflotta</a></li></ol></nav>
-<p>Írd meg a függvényt egy Python-fájlban, majd futtasd a megadott hívást. Ezután próbáld ki saját adatokkal is. Ha egy feladat egy korábbi függvényre hivatkozik, tedd mindkét definíciót ugyanabba a fájlba, a próbahívás elé.</p>
-<section class="mt-5" id="blokk-1"><h2>Definiálás és meghívás</h2><p>A def sor végén kettőspont áll. A behúzott törzs akkor fut le, amikor a függvényt a nevével és zárójellel meghívjuk.</p><pre class="bg-light p-3 rounded"><code>def koszont():
-    print("Szia!")
+<div class="alert alert-info mt-3">
+  <h3 class="h5">Így dolgozz a feladatokkal</h3>
+  <ol class="mb-0">
+    <li>Olvasd el a blokk mintáját, és futtatás előtt tippeld meg a kimenetet.</li>
+    <li>A feladatban megadott függvénynévvel és paraméterekkel írd meg a definíciót. A mintahívást a definíció alá írd, behúzás nélkül.</li>
+    <li>Futtasd a fájlt, hasonlítsd össze az eredményt a lenyitható mintakimenettel, majd próbálj ki más adatot is.</li>
+  </ol>
+</div>
+<p>Ha a feladat egy korábbi függvényre hivatkozik, másold át annak definícióját is ugyanabba a fájlba. A fájl végén futtasd az aktuális feladat próbahívását.</p>
+<section class="mt-5" id="blokk-1"><h2>Definiálás és meghívás</h2><p>Ha az óra elején többször is ugyanazt az üzenetet szeretnéd kiírni, nevezd el ezt a műveletet, és hívd meg, amikor szükséged van rá.</p>
+<pre class="bg-light p-3 rounded"><code>def ora_inditasa():
+    print("Kezdhetjük!")
 
-koszont()</code></pre><p>Online kiegészítés · <a href="https://programming-25.mooc.fi/part-3/4-defining-functions/">Helsinki Egyetem · Függvények definiálása</a></p><article class="border rounded p-3 my-3" id="feladat-1"><h3>1. Köszöntő</h3><p>Írd meg és hívd meg a függvényt. Írja ki, hogy Indul az óra!</p><p><code>indulas()</code></p><pre class="bg-light p-3 rounded"><code>indulas()</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">Indul az óra!</pre></details></article>
+ora_inditasa()
+ora_inditasa()</code></pre>
+<ul>
+  <li><code>def ora_inditasa():</code> létrehozza a függvényt. Az üres zárójel jelzi, hogy most nem adunk át adatot.</li>
+  <li>A behúzott <code>print</code> a függvény törzséhez tartozik.</li>
+  <li>A két behúzás nélküli hívás kétszer futtatja a törzset. A képernyőn két külön sorban jelenik meg a „Kezdhetjük!” üzenet.</li>
+</ul>
+<p><strong>Próbáld ki.</strong> Vedd ki az egyik hívást, majd mindkettőt. Figyeld meg, hány sor jelenik meg.</p>
+<p>A 3–5. feladathoz már adatot is átadsz a függvénynek. Az alábbi példában <code>nev</code> a paraméter. Az első hívásban az értéke <code>"Dóri"</code>, a másodikban <code>"Bence"</code>.</p>
+<pre class="bg-light p-3 rounded"><code>def udvozol(nev):
+    print(f"Szia, {nev}!")
+
+udvozol("Dóri")
+udvozol("Bence")</code></pre><p>Online kiegészítés · <a href="https://programming-25.mooc.fi/part-3/4-defining-functions/">Helsinki Egyetem · Függvények definiálása</a></p><article class="border rounded p-3 my-3" id="feladat-1"><h3>1. Köszöntő</h3><p>Írd meg és hívd meg a függvényt. Írja ki, hogy Indul az óra!</p><p><code>indulas()</code></p><pre class="bg-light p-3 rounded"><code>indulas()</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">Indul az óra!</pre></details></article>
 <article class="border rounded p-3 my-3" id="feladat-2"><h3>2. Elválasztó</h3><p>Írj ki öt kötőjelet, majd hívd meg a függvényt kétszer.</p><p><code>vonal()</code></p><pre class="bg-light p-3 rounded"><code>vonal()
 vonal()</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">-----
 -----</pre></details></article>
@@ -209,7 +231,8 @@ vonal()</code></pre><details><summary>Várt kimenet</summary><pre class="bg-ligh
     return szam * 2
 
 eredmeny = dupla(7)
-print(eredmeny + 1)  # 15</code></pre><p>Online kiegészítés · <a href="https://exercism.org/tracks/python/exercises/guidos-gorgeous-lasagna">Exercism · Guido’s Gorgeous Lasagna</a></p><article class="border rounded p-3 my-3" id="feladat-6"><h3>6. Háromszoros</h3><p>Add vissza a szám háromszorosát.</p><p><code>haromszoros(szam)</code></p><pre class="bg-light p-3 rounded"><code>print(haromszoros(4))</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">12</pre></details></article>
+print(eredmeny + 1)  # 15</code></pre>
+<p>A <code>dupla(7)</code> értéke 14, ezért az <code>eredmeny</code> változóba 14 kerül. Cseréld a <code>return</code> sort <code>print(szam * 2)</code>-re, és próbáld meg előre megmondani, mi történik az összeadásnál. Futtatás után állítsd vissza a <code>return</code>-t.</p><p>Online kiegészítés · <a href="https://exercism.org/tracks/python/exercises/guidos-gorgeous-lasagna">Exercism · Guido’s Gorgeous Lasagna</a></p><article class="border rounded p-3 my-3" id="feladat-6"><h3>6. Háromszoros</h3><p>Add vissza a szám háromszorosát.</p><p><code>haromszoros(szam)</code></p><pre class="bg-light p-3 rounded"><code>print(haromszoros(4))</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">12</pre></details></article>
 <article class="border rounded p-3 my-3" id="feladat-7"><h3>7. Percből másodperc</h3><p>Add vissza a perceknek megfelelő másodperceket.</p><p><code>masodperc(perc)</code></p><pre class="bg-light p-3 rounded"><code>print(masodperc(3))</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">180</pre></details></article>
 <article class="border rounded p-3 my-3" id="feladat-8"><h3>8. Téglalap kerülete</h3><p>Add vissza a téglalap kerületét.</p><p><code>kerulet(a, b)</code></p><pre class="bg-light p-3 rounded"><code>print(kerulet(3, 5))</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">16</pre></details></article>
 <article class="border rounded p-3 my-3" id="feladat-9"><h3>9. Iskolai büfé</h3><p>Számold ki a teljes árat az egységár és a darabszám alapján.</p><p><code>teljes_ar(egysegar, darab)</code></p><pre class="bg-light p-3 rounded"><code>print(teljes_ar(450, 3))</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">1350</pre></details></article>
@@ -219,7 +242,10 @@ print(eredmeny + 1)  # 15</code></pre><p>Online kiegészítés · <a href="https
         return True
     return False
 
-print(elegendo(10))  # True</code></pre><p>Online kiegészítés · <a href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions">Python dokumentáció · Függvények</a></p><article class="border rounded p-3 my-3" id="feladat-11"><h3>11. Páros szám</h3><p>Adj vissza logikai értéket attól függően, hogy a szám páros-e.</p><p><code>paros(szam)</code></p><pre class="bg-light p-3 rounded"><code>print(paros(0))</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">True</pre></details></article>
+print(elegendo(9))   # False
+print(elegendo(10))  # True
+print(elegendo(11))  # True</code></pre>
+<p>Teszteld a határértéket és a két szomszédját. A 15. feladatban ugyanezzel a módszerrel ellenőrizd a 17, 18 és 19 éves bemenetet.</p><p>Online kiegészítés · <a href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions">Python dokumentáció · Függvények</a></p><article class="border rounded p-3 my-3" id="feladat-11"><h3>11. Páros szám</h3><p>Adj vissza logikai értéket attól függően, hogy a szám páros-e.</p><p><code>paros(szam)</code></p><pre class="bg-light p-3 rounded"><code>print(paros(0))</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">True</pre></details></article>
 <article class="border rounded p-3 my-3" id="feladat-12"><h3>12. Ponthatár</h3><p>50 ponttól add vissza a „megfelelt”, egyébként a „még gyakorol” szöveget.</p><p><code>minosites(pont)</code></p><pre class="bg-light p-3 rounded"><code>print(minosites(50))</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">megfelelt</pre></details></article>
 <article class="border rounded p-3 my-3" id="feladat-13"><h3>13. Nagyobb érték</h3><p>Add vissza a két szám közül a nagyobbat if használatával. Ha egyenlők, add vissza az egyiket.</p><p><code>nagyobb(a, b)</code></p><pre class="bg-light p-3 rounded"><code>print(nagyobb(-3, -1))</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">-1</pre></details></article>
 <article class="border rounded p-3 my-3" id="feladat-14"><h3>14. Miért nem adható össze?</h3><p>A hibás függvénytörzs print(pont + 5). Javítsd úgy, hogy a hívás eredményéhez hozzáadhassunk 2-t.</p><p><code>bonusz(pont)</code></p><pre class="bg-light p-3 rounded"><code>print(bonusz(10) + 2)</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">17</pre></details></article>
@@ -228,15 +254,23 @@ print(elegendo(10))  # True</code></pre><p>Online kiegészítés · <a href="htt
     for szam in szamok:
         if szam == 0:
             return True
-    return False</code></pre><article class="border rounded p-3 my-3" id="feladat-16"><h3>16. Párosak száma</h3><p>Számold meg a páros számokat for ciklussal és a 11. feladat függvényével.</p><p><code>paros_db(szamok)</code></p><pre class="bg-light p-3 rounded"><code>print(paros_db([0, 3, 4, 8]))</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">3</pre></details></article>
+    return False
+
+print(van_nullas([4, 0]))  # True
+print(van_nullas([4, 2]))  # False
+print(van_nullas([]))      # False</code></pre><p>A <code>return False</code> a ciklus után áll, így csak az összes elem megvizsgálása után mondunk nemet. Próbáld meg végigkövetni, mi történne a <code>[4, 0]</code> listán, ha az első sikertelen összehasonlítás után már visszatérnénk.</p><article class="border rounded p-3 my-3" id="feladat-16"><h3>16. Párosak száma</h3><p>Számold meg a páros számokat for ciklussal és a 11. feladat függvényével.</p><p><code>paros_db(szamok)</code></p><pre class="bg-light p-3 rounded"><code>print(paros_db([0, 3, 4, 8]))</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">3</pre></details></article>
 <article class="border rounded p-3 my-3" id="feladat-17"><h3>17. Pozitívak összege</h3><p>For ciklussal add össze csak a pozitív számokat.</p><p><code>pozitiv_osszeg(szamok)</code></p><pre class="bg-light p-3 rounded"><code>print(pozitiv_osszeg([-2, 4, 0, 3]))</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">7</pre></details></article>
 <article class="border rounded p-3 my-3" id="feladat-18"><h3>18. Átlag</h3><p>Számolj átlagot sum() / len() segítségével. Üres listánál térj vissza None értékkel.</p><p><code>atlag(szamok)</code></p><pre class="bg-light p-3 rounded"><code>print(atlag([2, 8, 5]))</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">5.0</pre></details></article>
 <article class="border rounded p-3 my-3" id="feladat-19"><h3>19. Párosak listája</h3><p>Készíts új listát append segítségével az eredeti sorrend megtartásával. Használd a 11. feladatot.</p><p><code>paros_lista(szamok)</code></p><pre class="bg-light p-3 rounded"><code>print(paros_lista([7, 0, 4, 4]))</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">[0, 4, 4]</pre></details></article>
 <article class="border rounded p-3 my-3" id="feladat-20"><h3>20. Első találat indexe</h3><p>Add vissza az első egyező elem indexét. Ha nincs találat, adj vissza None-t.</p><p><code>elso_index(adatok, keresett)</code></p><pre class="bg-light p-3 rounded"><code>print(elso_index(['a', 'b', 'a'], 'a'))</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">0</pre></details></article>
 <article class="border rounded p-3 my-3" id="feladat-21"><h3>21. Legkisebb érték indexe</h3><p>Add vissza a legkisebb érték első indexét ciklussal. Üres listánál adj vissza None-t.</p><p><code>min_index(adatok)</code></p><pre class="bg-light p-3 rounded"><code>print(min_index([8, 2, 2, 4]))</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">1</pre></details></article></section>
-<section class="mt-5" id="blokk-5"><h2>Zenei toplista és autóflotta</h2><p>Párhuzamos listákban ugyanaz az index ugyanahhoz az elemhez tartozik. A következő feladatokban az összetartozó listák egyforma hosszúak. A keresés eredményét ellenőrizd az is None feltétellel, mert a 0 érvényes index.</p><pre class="bg-light p-3 rounded"><code>hely = elso_index(["Nap", "Hold"], "Nap")
+<section class="mt-5" id="blokk-5"><h2>Zenei toplista és autóflotta</h2><p>Párhuzamos listákban ugyanaz az index ugyanahhoz az elemhez tartozik. A következő feladatokban az összetartozó listák egyforma hosszúak. A keresés eredményét ellenőrizd az is None feltétellel, mert a 0 érvényes index.</p><pre class="bg-light p-3 rounded"><code>cimek = ["Nap", "Hold"]
+idok = [180, 240]
+
+# Az elso_index függvényt a 20. feladatból használd.
+hely = elso_index(cimek, "Nap")
 if hely is not None:
-    print([180, 240][hely])  # 180</code></pre><article class="border rounded p-3 my-3" id="feladat-22"><h3>22. Dal hossza</h3><p>Keresd meg a dal első előfordulását a 20. feladattal, és add vissza a hozzá tartozó időt. Hiányzó címnél az eredmény None.</p><p><code>dal_hossza(cimek, idok, cim)</code></p><pre class="bg-light p-3 rounded"><code>print(dal_hossza(['Nap', 'Hold'], [180, 240], 'Nap'))</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">180</pre></details></article>
+    print(idok[hely])  # 180</code></pre><article class="border rounded p-3 my-3" id="feladat-22"><h3>22. Dal hossza</h3><p>Keresd meg a dal első előfordulását a 20. feladattal, és add vissza a hozzá tartozó időt. Hiányzó címnél az eredmény None.</p><p><code>dal_hossza(cimek, idok, cim)</code></p><pre class="bg-light p-3 rounded"><code>print(dal_hossza(['Nap', 'Hold'], [180, 240], 'Nap'))</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">180</pre></details></article>
 <article class="border rounded p-3 my-3" id="feladat-23"><h3>23. Legrövidebb dal</h3><p>A 21. feladatot használva add vissza a legrövidebb dal címét. Üres listánál adj vissza None-t.</p><p><code>legrovidebb_dal(cimek, idok)</code></p><pre class="bg-light p-3 rounded"><code>print(legrovidebb_dal(['Nap', 'Hold'], [240, 180]))</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">Hold</pre></details></article>
 <article class="border rounded p-3 my-3" id="feladat-24"><h3>24. Első megfelelő autó</h3><p>Add vissza az első olyan autó indexét, amelynek a márkája és színe is egyezik. Ha nincs ilyen, adj vissza None-t.</p><p><code>auto_index(markak, szinek, marka, szin)</code></p><pre class="bg-light p-3 rounded"><code>print(auto_index(['Opel', 'Opel'], ['kék', 'fekete'], 'Opel', 'fekete'))</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">1</pre></details></article>
 <article class="border rounded p-3 my-3" id="feladat-25"><h3>25. Márkánként összes kilométer</h3><p>Add össze a megadott márkájú autók futásteljesítményét. Találat híján az összeg 0.</p><p><code>marka_km(markak, km_adatok, marka)</code></p><pre class="bg-light p-3 rounded"><code>print(marka_km(['Ford', 'Opel', 'Ford'], [120000, 90000, 80000], 'Ford'))</code></pre><details><summary>Várt kimenet</summary><pre class="bg-light p-3 rounded">200000</pre></details></article>
