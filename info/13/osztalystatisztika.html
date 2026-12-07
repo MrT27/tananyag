@@ -11,6 +11,8 @@ header{border-bottom:3px solid #286477} h1,h2{line-height:1.25}
 table{width:100%;border-collapse:collapse;background:#fff}
 th,td{padding:.55rem;text-align:left;vertical-align:top;border-bottom:1px solid #c6d2dc}
 thead{background:#dceaf0} code{overflow-wrap:anywhere} li+li{margin-top:.5rem}
+.download{display:inline-block;padding:.75rem 1rem;border-radius:.5rem;background:#286477;color:#fff;font-weight:700;text-decoration:none}
+.download:hover,.download:focus{background:#1d4e5e}
 </style>
 </head>
 <body><main>
@@ -18,14 +20,15 @@ thead{background:#dceaf0} code{overflow-wrap:anywhere} li+li{margin-top:.5rem}
 <header><p>Informatika · 13. évfolyam</p><h1>Osztálystatisztika Excelben</h1></header>
 <p>Készíts összesítést egy osztály jegyeiből. Számold ki a tanulói és tantárgyi átlagokat, a bukások számát és a jegyek megoszlását. Keresd meg a legjobb eredményt elérő tanulókat.</p>
 <h2>Kiinduló fájlok</h2>
-<p>Az <strong>Osztálystatisztika_üres.xlsx</strong> a gyakorlófájl. Az <strong>osztálystatisztika.xlsx</strong> kitöltött mintája az <strong>osztálystat_eredeti</strong> munkalapon található. A mintában a jegyek a B:O oszlopban vannak, a gyakorlófájlban a D:Q oszlopban. A feladat képletei a gyakorlófájl elrendezését követik. Gyakorláshoz használj kitalált neveket és jegyeket.</p>
+<p>Az <strong>Osztalystatisztika_ures.xlsx</strong> gyakorlófájl a tanári munkafüzet <strong>osztálystat_üres</strong> lapjának szerkezetéből készült. Kizárólag fiktív tanulóneveket, jegyeket és mulasztási adatokat tartalmaz. A jegyek a D:Q oszlopban vannak, a kiszámítandó mezők sárga hátteret kaptak. A képletek ezt az elrendezést követik.</p>
+<p><a class="download" href="excel/Osztalystatisztika_ures.xlsx" download>Gyakorlófájl letöltése</a></p>
 <h2>1. Tanulónkénti számítások</h2>
 <table>
 <thead><tr><th scope="col">Cella</th><th scope="col">Képlet</th><th scope="col">Mit számol?</th></tr></thead>
 <tbody>
 <tr><td>C2</td><td><code>=A2&amp;" "&amp;B2</code></td><td>Összefűzi a vezeték- és keresztnevet egy szóközzel.</td></tr>
 <tr><td>R2</td><td><code>=ÁTLAG(D2:Q2)</code></td><td>A tanuló beírt jegyeinek átlaga. Az üres cellákat az ÁTLAG kihagyja. Ha még egyetlen jegy sincs, várj az adatok kitöltésével az eredmény ellenőrzéséig.</td></tr>
-<tr><td>V2</td><td><code>=DARABTELI(D2:Q2;1)</code></td><td>Megszámolja az elégtelen osztályzatokat.</td></tr>
+<tr><td>V2</td><td><code>=DARABHA(D2:Q2;1)</code></td><td>Megszámolja az elégtelen osztályzatokat.</td></tr>
 <tr><td>S2</td><td><code>=HA(V2=0;R2;1)</code></td><td>A munkafüzet szabálya szerint bukás esetén 1, egyébként a kiszámolt átlag.</td></tr>
 </tbody>
 </table>
@@ -33,7 +36,7 @@ thead{background:#dceaf0} code{overflow-wrap:anywhere} li+li{margin-top:.5rem}
 <h2>2. Tantárgyi átlag és jegyeloszlás</h2>
 <ol>
 <li>A D27 cellába írd be: <code>=ÁTLAG(D2:D26)</code>. Másold jobbra Q27-ig. Az R27 és S27 cellában külön összesítheted a kétféle tanulói átlagot: <code>=ÁTLAG(R2:R26)</code> és <code>=ÁTLAG(S2:S26)</code>.</li>
-<li>A D28 cellába írd be: <code>=DARABTELI(D$2:D$26;$C28)</code>. Másold le a 32. sorig, majd jobbra a Q oszlopig. A dollárjel rögzíti a jegytartomány sorszámait és az osztályzatot tartalmazó C oszlopot.</li>
+<li>A D28 cellába írd be: <code>=DARABHA(D$2:D$26;$C28)</code>. Másold le a 32. sorig, majd jobbra a Q oszlopig. A dollárjel rögzíti a jegytartomány sorszámait és az osztályzatot tartalmazó C oszlopot.</li>
 <li>A T27 cellába írd be: <code>=SZUM(T2:T26)</code>. Másold jobbra X27-ig a dicséretek, kitűnő értékelések, bukások és mulasztások összesítéséhez.</li>
 </ol>
 <h2>3. Kik érték el a legjobb eredményt?</h2>
@@ -53,7 +56,7 @@ thead{background:#dceaf0} code{overflow-wrap:anywhere} li+li{margin-top:.5rem}
 <li>Törölj egy jegyet. Ellenőrizd, hogy az üres cella nem jelenik meg külön jegyként az eloszlásban.</li>
 <li>Adj két tanulónak azonos, legmagasabb korrigált átlagot. Próbáld ki mindkét névkereső képletet, és hasonlítsd össze a találatokat.</li>
 </ol>
-<h2>Tanári megjegyzés a kitöltött mintához</h2>
+<h2>Tanári megjegyzés a forrásmunkafüzethez</h2>
 <ul>
 <li>A B35 cellában a szűrés feltételtartománya <code>Q2:Q2:Q26</code> alakban szerepel. Az egyértelmű tartomány <code>Q2:Q26</code>.</li>
 <li>A C38 cellában az INDEX második argumentuma beírt <code>12</code>. Hivatkozz helyette a C37 cellára: <code>=INDEX(A2:A26;C37)</code>. Így a név követi a HOL.VAN eredményét, ha változnak a jegyek.</li>
