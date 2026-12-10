@@ -1,2 +1,110 @@
 <!doctype html>
-<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JavaScript-alapok – 2. rész</title><style>body { background-color: #28b487; color: white; font-family: Arial, sans-serif; text-align: center; padding: 60px 20px; } h1 { font-size: 36px; }</style></head><body><h1>JavaScript-alapok – 2. rész</h1><script src="script.js"></script></body></html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zárófeladat – Tanári megoldás</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f8f9fa; color: #172335; font: 1.05rem/1.6 system-ui, sans-serif; }
+    main { max-width: 62rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+    header, section, aside { padding: clamp(1rem, 3vw, 2rem); margin-bottom: 1rem; border: 1px solid #dce3eb; border-radius: 1rem; background: white; }
+    header { background: #eef7ff; }
+    h1, h2 { margin: 0 0 .5rem; line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); }
+    h2 { font-size: 1.45rem; }
+    p { margin: .6rem 0; }
+    li + li { margin-top: .35rem; }
+    .label { color: #244c78; font-weight: 700; }
+    pre { padding: .9rem 1rem; overflow: auto; background: #172335; color: #fff; border-radius: .6rem; font-size: .95rem; }
+    a { color: #154d8a; }
+    summary { cursor: pointer; font-weight: 700; }
+    .practice { border-inline-start: .35rem solid #288653; }
+    .lesson-button {
+      display: block;
+      padding: 12px 16px;
+      margin: 8px 0;
+      border-radius: 8px;
+      background-color: #154d8a;
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .lesson-button:hover, .lesson-button:focus { background-color: #0f3765; }
+  </style>
+</head>
+<body><main><header><p class="label">Tanári anyag · JavaScript-alapok – 2. rész</p><h1>Zárófeladat: borravaló-számítás</h1><p>Órán, tabletről olvasható feladat és lépésenkénti megoldás.</p></header><section><h2>A kiadandó feladat</h2><p>Tíz éttermi számlához számítsunk borravalót és fizetendő végösszeget egy <code>for</code> ciklussal! A számlákat a <code>bills</code>, a borravalókat a <code>tips</code>, a végösszegeket a <code>totals</code> tömb tárolja.</p><p><strong>Szabály:</strong> 50 és 300 között, a két határt is beleértve, 15% borravaló jár. Minden más esetben 20%. A végösszeg a számla és a borravaló összege.</p><pre><code>22, 295, 176, 440, 37, 105, 10, 1100, 86, 52</code></pre><p><strong>Bónusz:</strong> egy külön függvény számítsa ki a végösszegek átlagát! Először az alapfeladatot oldjuk meg, utána térjünk át az átlagolásra.</p></section>
+<section><h2>1. A borravalót számoló függvény</h2><pre><code>const calcTip = function (bill) {
+  return bill &gt;= 50 &amp;&amp; bill &lt;= 300 ? bill * 0.15 : bill * 0.2;
+};</code></pre><p>A <code>bill</code> paraméter egyetlen számla értékét kapja. A két összehasonlítást az <code>&amp;&amp;</code> kapcsolja össze: mindkettőnek igaznak kell lennie a 15%-hoz. A feltételes operátor igaz esetben a <code>bill * 0.15</code>, különben a <code>bill * 0.2</code> értékét választja.</p><p>A <code>return</code> ezt a borravalót adja vissza. A függvény nem ír ki semmit, és még nem adja hozzá a számla eredeti összegét.</p><p><strong>Szóbeli ellenőrzés:</strong> 50 esetén 7.5, 300 esetén 45 a borravaló. A két határérték is a 15%-os ághoz tartozik.</p></section>
+<section><h2>2. Az adatok és az üres eredménytömbök</h2><pre><code>const bills = [22, 295, 176, 440, 37, 105, 10, 1100, 86, 52];
+const tips = [];
+const totals = [];</code></pre><p>A <code>bills</code> tíz számlát tartalmaz. A két másik tömb kezdetben üres, ezeket a ciklus tölti fel. A <code>const</code> megfelelő: a tömbökhöz nem rendelünk másik tömböt, csak a tartalmukhoz adunk elemeket.</p></section>
+<section><h2>3. Bejárás és számítás</h2><pre><code>for (let i = 0; i &lt; bills.length; i++) {
+  const tip = calcTip(bills[i]);
+  tips.push(tip);
+  totals.push(tip + bills[i]);
+}
+
+console.log(bills, tips, totals);</code></pre><ol><li><code>let i = 0</code>: az első számla indexéről indulunk.</li><li><code>i &lt; bills.length</code>: az utolsó érvényes indexig jutunk. Tíz számlánál 0-tól 9-ig.</li><li><code>calcTip(bills[i])</code>: az aktuális számlához kiszámítjuk a borravalót.</li><li><code>tips.push(tip)</code>: a borravalót az első eredménytömb végére tesszük.</li><li><code>totals.push(tip + bills[i])</code>: a második eredménytömbbe a számla és a borravaló összege kerül.</li><li><code>i++</code>: a következő számla indexére lépünk.</li></ol><p><strong>Miért lehet const a tip?</strong> Minden iterációban új, az adott blokkhoz tartozó változó jön létre. Nem ugyanannak a változónak módosítjuk újra az értékét.</p><p><strong>Miért tároljuk külön?</strong> A borravalót egyszer számítjuk ki, majd mindkét tömb feltöltésénél felhasználjuk. Nem kell kétszer meghívni ugyanarra a számlára a függvényt.</p><p>A <code>push()</code> megőrzi a sorrendet, ezért ugyanazon az indexen marad az összetartozó számla, borravaló és végösszeg. A <code>length</code> miatt több számlával is működik a ciklus.</p></section>
+<section><h2>Az első két ismétlés kézzel</h2><p><strong>i = 0:</strong> a számla 22. Nem esik 50 és 300 közé, ezért a borravaló <code>22 * 0.2 = 4.4</code>, a végösszeg <code>22 + 4.4 = 26.4</code>.</p><p><strong>i = 1:</strong> a számla 295. A 15%-os ágba kerül: <code>295 * 0.15 = 44.25</code>, a végösszeg <code>295 + 44.25 = 339.25</code>.</p><p>Ugyanez történik a további nyolc számlával is. A ciklus végén mindhárom tömb hossza 10.</p></section>
+<section><h2>Elvárt eredmények</h2><pre><code>// tips
+[4.4, 44.25, 26.4, 88, 7.4, 15.75, 2, 220, 12.9, 7.8]
+
+// totals
+[26.4, 339.25, 202.4, 528, 44.4, 120.75, 12, 1320, 98.9, 59.8]</code></pre><p>A lebegőpontos számábrázolás miatt hosszabb tizedes törtek is megjelenhetnek a konzolban. Ennél a feladatnál nem szükséges külön kerekítést bevezetni.</p></section>
+<section><h2>4. Bónusz: az összegek összegyűjtése</h2><p>A <code>calcAverage</code> egy általános függvény: az <code>arr</code> paraméterbe bármilyen nem üres, számokat tartalmazó tömböt átadhatunk. Először az összegzést építsük fel:</p><pre><code>const calcAverage = function (arr) {
+  let sum = 0;
+
+  for (let i = 0; i &lt; arr.length; i++) {
+    sum = sum + arr[i];
+  }
+
+  console.log(sum); // ideiglenes ellenőrzés
+};
+
+calcAverage([2, 3, 6]); // 11</code></pre><p>A <code>sum</code> a ciklus előtt indul nulláról. <code>let</code> kell, mert minden lépésben megváltozik. Az értékei a példában: 0 → 2 → 5 → 11.</p><p>A <code>sum = sum + arr[i]</code> rövidebben <code>sum += arr[i]</code>. Ez hozzáadja az aktuális elemet a korábbi összeghez. Ha a nullázást a ciklus belsejébe tennénk, minden lépésben elveszítenénk az addigi eredményt.</p></section>
+<section><h2>5. Bónusz: az átlag visszaadása</h2><p>Az ellenőrző kiírást cseréljük az átlag visszaadására. Ez a végleges függvény:</p><pre><code>const calcAverage = function (arr) {
+  let sum = 0;
+
+  for (let i = 0; i &lt; arr.length; i++) {
+    sum += arr[i];
+  }
+
+  return sum / arr.length;
+};
+
+console.log(calcAverage([2, 3, 7])); // 4
+console.log(calcAverage(totals)); // 275.19
+console.log(calcAverage(tips)); // 42.89</code></pre><p>Az átlag az összeg osztva az elemszámmal. A <code>return</code> a ciklus után áll, hiszen csak az összes elem összeadása után van kész az eredmény. A <code>[2, 3, 7]</code> összege 12, ezt hárommal osztva 4-et kapunk.</p><p><strong>A visszaadás nem kiírás.</strong> A végleges függvény nem jelenít meg semmit: a visszaadott számot a kívül álló <code>console.log()</code> írja a konzolra.</p><p>A végösszegek átlaga 275.19, a borravalóké 42.89. A függvény nincs ezekhez az adatokhoz kötve: használhatnánk pontszámokhoz, magasságokhoz vagy más számsorhoz is. Üres tömb kezelését ebben a feladatban nem kérjük.</p></section>
+<section><h2>Teljes megoldás egyben</h2><pre><code>&#x27;use strict&#x27;;
+
+const calcTip = function (bill) {
+  return bill &gt;= 50 &amp;&amp; bill &lt;= 300 ? bill * 0.15 : bill * 0.2;
+};
+
+const bills = [22, 295, 176, 440, 37, 105, 10, 1100, 86, 52];
+const tips = [];
+const totals = [];
+
+for (let i = 0; i &lt; bills.length; i++) {
+  const tip = calcTip(bills[i]);
+  tips.push(tip);
+  totals.push(tip + bills[i]);
+}
+console.log(bills, tips, totals);
+
+const calcAverage = function (arr) {
+  let sum = 0;
+  for (let i = 0; i &lt; arr.length; i++) {
+    // sum = sum + arr[i];
+    sum += arr[i];
+  }
+  return sum / arr.length;
+};
+
+console.log(calcAverage([2, 3, 7])); // 4
+console.log(calcAverage(totals)); // 275.19
+console.log(calcAverage(tips)); // 42.89
+</code></pre><p>Az előző részmegoldások helyett ezt az egy teljes változatot futtasd, különben az ismételt <code>const</code> deklarációk hibát okoznak.</p><a class="lesson-button" href="script.js" download>Teljes JavaScript-megoldás letöltése</a></section>
+<section><h2>Gyakori hibák órai ellenőrzéshez</h2><ul><li><code>i &lt;= bills.length</code>: egy nem létező elemet is feldolgozna; itt <code>&lt;</code> kell.</li><li><code>calcTip(bills)</code>: az egész tömb helyett az aktuális <code>bills[i]</code> érték kell.</li><li>Csak a borravaló kerül a <code>totals</code> tömbbe: hozzá kell adni az eredeti számlát is.</li><li>Az üres eredménytömbök a ciklus belsejében vannak: minden lépésben újraindulnának.</li><li>A bónuszban a <code>return</code> a ciklus belsejében van: már az első elem után kilépne a függvényből.</li><li>A két <code>calcAverage</code>-változat egyszerre aktív: a végleges verzió váltsa le az ideiglenest.</li></ul></section><nav><a class="lesson-button" href="../45_ora/while-ciklus.html">Vissza · A while ciklus</a><a class="lesson-button" href="../index.html">Vissza a JavaScript tananyaghoz</a></nav></main></body></html>
