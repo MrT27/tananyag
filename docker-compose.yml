@@ -9,3 +9,16 @@ services:
 
     volumes:
       - ./:/usr/share/nginx/html:ro
+
+  # Keeps offline-manifest.json (the file list of the iPhone/iPad offline app,
+  # see offline.html) up to date: checks the folder every 5 minutes, so after a
+  # "git pull" the devices pick up the new and changed files at their next update.
+  offline-manifest:
+    image: python:3-alpine
+    container_name: tananyag-offline-manifest
+    restart: unless-stopped
+    working_dir: /site
+    command: ["python3", "tools/build_offline_site.py", "--watch", "300"]
+
+    volumes:
+      - ./:/site

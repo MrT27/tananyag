@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Offline tananyag</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="tanari-gombok.css" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#006b70" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Tananyagok" />
+    <link rel="apple-touch-icon" href="offline/apple-touch-icon.png" />
+    <style>
+      .progress { height: 1.25rem; }
+      .status-dl dt { font-weight: 600; }
+      .steps li { margin-bottom: 0.5rem; }
+    </style>
+  </head>
+
+  <body>
+    <div class="container py-5" style="max-width: 44rem">
+      <h1 class="text-center mb-4">Offline tananyag</h1>
+
+      <div id="unsupported" class="alert alert-warning d-none">
+        Ez a böngésző nem tudja offline tárolni a tananyagot. iPhone-on és iPaden a Safarit használd.
+      </div>
+
+      <div id="safari-hint" class="alert alert-info d-none">
+        <strong>Most a Safariban vagy.</strong> A kezdőképernyőre tett app külön tárhelyet kap, ezért előbb tedd ki az
+        ikont (lásd lent), és a letöltést az ikonról megnyitva indítsd.
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-body">
+          <dl class="row status-dl mb-3">
+            <dt class="col-sm-5">Állapot</dt>
+            <dd class="col-sm-7" id="st-state">–</dd>
+            <dt class="col-sm-5">Utolsó frissítés</dt>
+            <dd class="col-sm-7" id="st-last">–</dd>
+            <dt class="col-sm-5">Tananyag változata</dt>
+            <dd class="col-sm-7" id="st-version">–</dd>
+            <dt class="col-sm-5">Tárolt fájlok</dt>
+            <dd class="col-sm-7" id="st-files">–</dd>
+            <dt class="col-sm-5">Foglalt tárhely</dt>
+            <dd class="col-sm-7" id="st-usage">–</dd>
+          </dl>
+
+          <div id="progress-box" class="mb-3 d-none">
+            <div class="mb-1" id="progress-text"></div>
+            <div class="progress" role="progressbar" aria-label="Letöltés">
+              <div class="progress-bar" id="progress-bar" style="width: 0%; background-color: #006b70"></div>
+            </div>
+          </div>
+
+          <div id="message" class="alert d-none mb-3"></div>
+
+          <div class="d-grid gap-2">
+            <button type="button" id="btn-sync" class="btn btn-primary btn-lg">Tananyag letöltése</button>
+            <button type="button" id="btn-disable" class="btn btn-outline-secondary d-none">Offline adatok törlése</button>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="h4">Beállítás iPhone-on és iPaden</h2>
+      <ol class="steps">
+        <li>Nyisd meg ezt az oldalt a <strong>Safariban</strong>.</li>
+        <li>Koppints a <strong>Megosztás</strong> gombra, majd: <strong>Főképernyőhöz adás</strong>.</li>
+        <li>Nyisd meg a <strong>Tananyagok</strong> ikont a főképernyőről, gyere vissza erre az oldalra, és koppints a
+          <strong>Tananyag letöltése</strong> gombra (wifin, kb. 20 MB).</li>
+        <li>Kész: ezután internet nélkül is minden lecke megnyílik. Ha van net, az app megnyitáskor magától letölti
+          az új és a megváltozott fájlokat (legfeljebb 6 óránként egyszer), vagy itt kézzel is frissítheted.</li>
+      </ol>
+      <p class="text-muted small">
+        Letöltéshez és frissítéshez a Tailscale legyen bekapcsolva az eszközön; az offline használathoz nem kell.
+        A ZIP-csomagok és a külső weboldalak (pl. MDN, YouTube) csak internettel érhetők el.
+      </p>
+
+      <div class="d-grid gap-2 col-md-6 mx-auto mt-4">
+        <a href="index.html" class="btn btn-secondary btn-lg">Vissza</a>
+      </div>
+    </div>
+
+    <script src="offline/offline-sync.js"></script>
+    <script>
+      (function () {
+        const O = window.TananyagOffline;
+        const $ = (id) => document.getElementById(id);
+
+        if (!O.supported) {
+          $("unsupported").classList.remove("d-none");
+          $("btn-sync").disabled = true;
+        }
+        if (O.isIOS() && !O.isStandalone()) $("safari-hint").classList.remove("d-none");
+
+        function showMessage(kind, text) {
+          const m = $("message");
+          m.className = "alert alert-" + kind + " mb-3";
+          m.textContent = text;
+        }
+
+        async function refreshUsage() {
+          const u = await O.storageUsage();
+          $("st-usage").textContent = u ? O.formatBytes(u.usage) : "–";
+        }
+
+        O.subscribe((s) => {
+          const st = s.state || {};
+          $("st-state").textContent = !s.enabled
+            ? "Nincs letöltve"
+            : s.running
+              ? "Frissítés folyamatban…"
+              : s.online
+                ? "Letöltve, internet elérhető"
+                : "Letöltve, offline használat";
+          $("st-last").textContent = s.enabled ? O.formatTime(st.lastSync) : "–";
+          $("st-version").textContent = st.generated
+            ? new Date(st.generated).toLocaleString("hu-HU") + (st.commit ? " (" + st.commit.slice(0, 7) + ")" : "")
+            : "–";
+          $("st-files").textContent = st.files ? st.files + " fájl" : "–";
+
+          const btn = $("btn-sync");
+          btn.disabled = !O.supported || s.running || !s.online;
+          btn.textContent = s.running ? "Folyamatban…" : s.enabled ? "Frissítés most" : "Tananyag letöltése";
+          if (!s.online && !s.running) btn.textContent += " (nincs internet)";
+          $("btn-disable").classList.toggle("d-none", !s.enabled || s.running);
+
+          const box = $("progress-box");
+          const p = s.progress;
+          if (s.running && p) {
+            box.classList.remove("d-none");
+            const pct = p.totalBytes ? Math.round((p.doneBytes / p.totalBytes) * 100) : p.total ? 0 : 100;
+            $("progress-bar").style.width = pct + "%";
+            $("progress-text").textContent = p.total
+              ? `${p.phase} ${p.done} / ${p.total} fájl (${O.formatBytes(p.doneBytes)} / ${O.formatBytes(p.totalBytes)})`
+              : p.phase;
+          } else {
+            box.classList.add("d-none");
+          }
+          refreshUsage();
+        });
+
+        $("btn-sync").addEventListener("click", async () => {
+          $("message").className = "alert d-none mb-3";
+          try {
+            const st = await (O.isEnabled() ? O.sync() : O.enable());
+            if (st.failed && st.failed.length) {
+              showMessage(
+                "warning",
+                `Kész, de ${st.failed.length} fájlt nem sikerült letölteni (a következő frissítéskor újra próbálja): ` +
+                  st.failed.slice(0, 5).join(", ") + (st.failed.length > 5 ? "…" : ""),
+              );
+            } else {
+              showMessage(
+                "success",
+                st.downloaded ? `Kész: ${st.downloaded} új vagy módosított fájl letöltve.` : "Kész: a tananyag naprakész.",
+              );
+            }
+          } catch (e) {
+            showMessage("danger", "A frissítés nem sikerült: " + e.message + " A korábban letöltött tananyag továbbra is elérhető.");
+          }
+        });
+
+        $("btn-disable").addEventListener("click", async () => {
+          if (!confirm("Törlöd az eszközről a letöltött tananyagot? Ezután csak internettel érhető el, amíg újra le nem töltöd.")) return;
+          await O.disable();
+          showMessage("secondary", "Az offline adatok törölve.");
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,1 +1,4 @@
 .DS_Store
+offline-manifest.json
+offline-manifest.json.tmp
+_site/
