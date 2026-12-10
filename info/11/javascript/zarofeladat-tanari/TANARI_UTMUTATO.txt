@@ -1,0 +1,11 @@
+Borravaló-számítás – tanári magyarázat
+
+Az i 0-tól bills.length - 1-ig halad. Minden iterációban új, blokkhoz tartozó const tip változó jön létre; nem ugyanannak a változónak adunk új értéket. A borravalót egyszer számítjuk ki, majd mindkét eredménytömbhöz felhasználjuk. A push megőrzi a sorrendet. A const tömb tartalma módosítható.
+
+Bónusz: a függvény tetszőleges nem üres számtömböt kaphat. A sum a ciklus előtt indul 0-ról; let kell, mert folyamatosan módosul. A sum += arr[i] ugyanaz, mint sum = sum + arr[i]. A return a ciklus után áll. Először az összeget is ellenőrizhetjük [2, 3, 6] esetén (11), majd [2, 3, 7] esetén az átlagot (4). A visszaadás nem konzolkiírás: a hívás köré console.log szükséges.
+
+Elvárt borravalók: 4.4, 44.25, 26.4, 88, 7.4, 15.75, 2, 220, 12.9, 7.8.
+Elvárt végösszegek: 26.4, 339.25, 202.4, 528, 44.4, 120.75, 12, 1320, 98.9, 59.8.
+Átlagok: totals 275.19; tips 42.89. Lebegőpontos eltérés előfordulhat.
+
+Az alapfeladat után külön, nehezebb bónuszként érdemes átbeszélni az összegzés és az átlagolás lépéseit.
