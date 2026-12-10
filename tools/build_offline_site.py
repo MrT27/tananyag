@@ -3,7 +3,7 @@
 
 Usage:
   python3 tools/build_offline_site.py              write ./offline-manifest.json in place
-  python3 tools/build_offline_site.py --watch 300  ...and check again every 300 s
+  python3 tools/build_offline_site.py --watch 30   ...and check again every 30 s
   python3 tools/build_offline_site.py --out DIR    copy the site to DIR (for testing)
 
 The app (offline.html + offline/offline-sync.js + sw.js) reads this list and
@@ -84,14 +84,31 @@ def git_commit(root):
     return ""
 
 
+# (path, size, mtime) -> (sha, external stylesheets): with --watch only files
+# that changed since the previous round are read and hashed again.
+_seen = {}
+
+
 def build(root):
-    files, external = [], set()
+    global _seen
+    files, external, seen = [], set(), {}
     for path in site_files(root):
-        with open(os.path.join(root, path), "rb") as fh:
-            data = fh.read()
-        files.append([unicodedata.normalize("NFC", path), git_blob_sha(data), len(data)])
-        if path.endswith((".html", ".css")):
-            external.update(EXTERNAL_CSS.findall(data.decode("utf-8", "replace")))
+        full = os.path.join(root, path)
+        st = os.stat(full)
+        key = (path, st.st_size, st.st_mtime_ns)
+        if key in _seen:
+            sha, ext = _seen[key]
+        else:
+            with open(full, "rb") as fh:
+                data = fh.read()
+            sha = git_blob_sha(data)
+            ext = ()
+            if path.endswith((".html", ".css")):
+                ext = tuple(EXTERNAL_CSS.findall(data.decode("utf-8", "replace")))
+        seen[key] = (sha, ext)
+        files.append([unicodedata.normalize("NFC", path), sha, st.st_size])
+        external.update(ext)
+    _seen = seen
     unique = {sha: size for _, sha, size in files}
     return {
         "version": 1,

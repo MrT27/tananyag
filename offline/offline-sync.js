@@ -19,6 +19,7 @@
   const PARALLEL = 4;
   const RETRIES = 4; // attempts per file, for flaky school wifi / VPN relays
   const FILE_TIMEOUT_MS = 60000;
+  const STALE_WAIT_MS = 35000; // the server re-checks its files every 30 s (docker-compose.yml)
   const LS_ENABLED = "tananyag-offline-enabled";
   const LS_STATE = "tananyag-offline-state";
 
@@ -122,7 +123,8 @@
     }
   }
 
-  async function runSync() {
+  // round 2 runs when files on the server were newer than its file list (it was being updated).
+  async function runSync(round = 1, downloadedBefore = 0) {
     progress = { phase: "Fájllista lekérése…", done: 0, total: 0, doneBytes: 0, totalBytes: 0 };
     emit();
     await registerWorker();
@@ -151,6 +153,8 @@
     emit();
 
     const failed = new Set(); // sha
+    const stale = new Set(); // sha: the file on the server is already newer than the file list
+    class StaleError extends Error {}
     async function worker() {
       while (queue.length) {
         const [sha, [path, size]] = queue.shift();
@@ -159,11 +163,16 @@
             const r = await fetchWithTimeout(new URL(encodePath(path) + "?__sync=" + sha, BASE), FILE_TIMEOUT_MS);
             if (!r.ok) throw new Error("HTTP " + r.status);
             const buf = await r.arrayBuffer();
-            if ((await gitBlobSha(buf)) !== sha) throw new Error("eltérő tartalom (a frissítés még folyamatban?)");
+            if ((await gitBlobSha(buf)) !== sha) throw new StaleError("a szerveren épp frissül");
             const type = r.headers.get("Content-Type") || "application/octet-stream";
             await blobs.put(blobKey(sha), new Response(buf, { headers: { "Content-Type": type } }));
             break;
           } catch (e) {
+            if (e instanceof StaleError) {
+              stale.add(sha);
+              failed.add(sha);
+              break;
+            }
             if (attempt < RETRIES && navigator.onLine) {
               await new Promise((res) => setTimeout(res, 1000 * attempt * attempt));
               continue;
@@ -201,13 +210,23 @@
     const keep = new Set(manifest.files.map(([, sha]) => blobKey(sha)));
     for (const req of await blobs.keys()) if (!keep.has(req.url)) await blobs.delete(req);
 
+    const downloaded = downloadedBefore + progress.total - failed.size;
+    if (stale.size && round === 1) {
+      // The server regenerates its file list within half a minute of a change: wait, then fetch the new list.
+      progress = { phase: "A szerveren épp frissül a tananyag, újrapróbálás fél perc múlva…", done: 0, total: 0, doneBytes: 0, totalBytes: 0 };
+      emit();
+      await new Promise((res) => setTimeout(res, STALE_WAIT_MS));
+      return runSync(2, downloaded);
+    }
+
     const state = {
       lastSync: Date.now(),
       generated: manifest.generated,
       commit: manifest.commit,
       files: manifest.files.length,
-      downloaded: progress.total - failed.size,
+      downloaded,
       failed: failedPaths,
+      serverUpdating: stale.size > 0,
     };
     writeState(state);
     return state;

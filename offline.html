@@ -147,7 +147,13 @@
           $("message").className = "alert d-none mb-3";
           try {
             const st = await (O.isEnabled() ? O.sync() : O.enable());
-            if (st.failed && st.failed.length) {
+            if (st.serverUpdating) {
+              showMessage(
+                "info",
+                "Kész. A szerveren épp most frissül a tananyag, ezért néhány új fájl a következő frissítéskor jön le; " +
+                  "addig a korábbi változatuk érhető el. Próbáld újra pár perc múlva.",
+              );
+            } else if (st.failed && st.failed.length) {
               showMessage(
                 "warning",
                 `Kész, de ${st.failed.length} fájlt nem sikerült letölteni (a következő frissítéskor újra próbálja): ` +
