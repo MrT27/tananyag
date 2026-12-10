@@ -17,6 +17,8 @@
   const EXT_CACHE = "tananyag-external-v1";
   const AUTO_SYNC_HOURS = 6;
   const PARALLEL = 4;
+  const RETRIES = 4; // attempts per file, for flaky school wifi / VPN relays
+  const FILE_TIMEOUT_MS = 60000;
   const LS_ENABLED = "tananyag-offline-enabled";
   const LS_STATE = "tananyag-offline-state";
 
@@ -58,6 +60,18 @@
     all.set(new Uint8Array(buf), header.length);
     const digest = await crypto.subtle.digest("SHA-1", all);
     return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  async function fetchWithTimeout(url, ms) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), ms);
+    try {
+      const res = await fetch(url, { cache: "no-store", signal: ctrl.signal });
+      const buf = await res.arrayBuffer(); // the body must arrive within the time limit too
+      return new Response(buf, { status: res.status, headers: res.headers });
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   async function registerWorker() {
@@ -140,16 +154,24 @@
     async function worker() {
       while (queue.length) {
         const [sha, [path, size]] = queue.shift();
-        try {
-          const r = await fetch(new URL(encodePath(path) + "?__sync=" + sha, BASE), { cache: "no-store" });
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          const buf = await r.arrayBuffer();
-          if ((await gitBlobSha(buf)) !== sha) throw new Error("eltérő tartalom (a frissítés még folyamatban?)");
-          const type = r.headers.get("Content-Type") || "application/octet-stream";
-          await blobs.put(blobKey(sha), new Response(buf, { headers: { "Content-Type": type } }));
-        } catch (e) {
-          console.warn("Nem sikerült letölteni:", path, e);
-          failed.add(sha);
+        for (let attempt = 1; ; attempt++) {
+          try {
+            const r = await fetchWithTimeout(new URL(encodePath(path) + "?__sync=" + sha, BASE), FILE_TIMEOUT_MS);
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            const buf = await r.arrayBuffer();
+            if ((await gitBlobSha(buf)) !== sha) throw new Error("eltérő tartalom (a frissítés még folyamatban?)");
+            const type = r.headers.get("Content-Type") || "application/octet-stream";
+            await blobs.put(blobKey(sha), new Response(buf, { headers: { "Content-Type": type } }));
+            break;
+          } catch (e) {
+            if (attempt < RETRIES && navigator.onLine) {
+              await new Promise((res) => setTimeout(res, 1000 * attempt * attempt));
+              continue;
+            }
+            console.warn("Nem sikerült letölteni:", path, e);
+            failed.add(sha);
+            break;
+          }
         }
         progress.done += 1;
         progress.doneBytes += size;
