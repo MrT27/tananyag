@@ -22,6 +22,20 @@
     <meta name="apple-mobile-web-app-title" content="Tananyagok" />
     <link rel="apple-touch-icon" href="offline/apple-touch-icon.png" />
     <script src="offline/offline-sync.js" defer></script>
+    <style>
+      /* Az offline gomb szándékosan más színű, mint a tananyag-gombok. */
+      .offline-button {
+        background-color: #b45309;
+        border-color: #b45309;
+        color: #fff;
+      }
+      .offline-button:hover, .offline-button:focus-visible, .offline-button:active {
+        background-color: #92400e !important;
+        border-color: #92400e !important;
+        color: #fff !important;
+      }
+      .offline-button-status { opacity: 0.9; }
+    </style>
 </head>
 
   <body>
@@ -36,11 +50,12 @@
         <a href="of/index.html" class="btn btn-primary btn-lg"> OF </a>
 
         <a href="dolgozatok/" class="btn btn-primary btn-lg">Dolgozatok</a>
-      </div>
 
-      <p class="text-center small mt-5 mb-0" data-offline-status>
-        <a href="offline.html">Offline használat (iPhone, iPad)</a>
-      </p>
+        <a href="offline.html" class="btn btn-lg offline-button mt-4" data-offline-status>
+          <span class="d-block">Offline tananyag</span>
+          <span class="d-block small offline-button-status">Beállítás iPhone-ra, iPadre</span>
+        </a>
+      </div>
     </div>
   </body>
 </html>

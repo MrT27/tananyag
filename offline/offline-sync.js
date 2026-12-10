@@ -325,6 +325,12 @@
       else if (!s.enabled) text = "Offline használat beállítása (iPhone, iPad)";
       else text = "Offline tananyag frissítve: " + api.formatTime(s.state.lastSync) + (s.online ? "" : " · nincs internet");
       els.forEach((el) => {
+        // A button-like link keeps its title and shows the status in its second line.
+        const statusLine = el.querySelector(".offline-button-status");
+        if (statusLine) {
+          statusLine.textContent = text.replace(/^Offline tananyag frissítve: /, "Frissítve: ");
+          return;
+        }
         el.innerHTML = "";
         const a = document.createElement("a");
         a.href = link;
