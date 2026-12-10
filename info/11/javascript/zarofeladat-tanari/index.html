@@ -32,6 +32,7 @@
     }
     .lesson-button:hover, .lesson-button:focus { background-color: #0f3765; }
   </style>
+  <link rel="stylesheet" href="../../../../tanari-gombok.css">
 </head>
 <body><main><header><p class="label">Tanári anyag · JavaScript-alapok – 2. rész</p><h1>Zárófeladat: borravaló-számítás</h1><p>Órán, tabletről olvasható feladat és lépésenkénti megoldás.</p></header><section><h2>A kiadandó feladat</h2><p>Tíz éttermi számlához számítsunk borravalót és fizetendő végösszeget egy <code>for</code> ciklussal! A számlákat a <code>bills</code>, a borravalókat a <code>tips</code>, a végösszegeket a <code>totals</code> tömb tárolja.</p><p><strong>Szabály:</strong> 50 és 300 között, a két határt is beleértve, 15% borravaló jár. Minden más esetben 20%. A végösszeg a számla és a borravaló összege.</p><pre><code>22, 295, 176, 440, 37, 105, 10, 1100, 86, 52</code></pre><p><strong>Bónusz:</strong> egy külön függvény számítsa ki a végösszegek átlagát! Először az alapfeladatot oldjuk meg, utána térjünk át az átlagolásra.</p></section>
 <section><h2>1. A borravalót számoló függvény</h2><pre><code>const calcTip = function (bill) {

@@ -1,0 +1,23 @@
+/* A tanári tananyag navigációs gombjai. */
+.btn-primary, .btn-secondary, .lesson-button {
+  background-color: #006b70 !important;
+  border-color: #006b70 !important;
+  color: #ffffff !important;
+}
+.btn-primary:hover, .btn-primary:focus-visible,
+.btn-secondary:hover, .btn-secondary:focus-visible,
+.lesson-button:hover, .lesson-button:focus-visible {
+  background-color: #005358 !important;
+  border-color: #005358 !important;
+  color: #ffffff !important;
+}
+.btn-outline-primary, .btn-outline-secondary {
+  color: #006b70 !important;
+  border-color: #006b70 !important;
+}
+.btn-outline-primary:hover, .btn-outline-primary:focus-visible,
+.btn-outline-secondary:hover, .btn-outline-secondary:focus-visible {
+  background-color: #006b70 !important;
+  border-color: #006b70 !important;
+  color: #ffffff !important;
+}

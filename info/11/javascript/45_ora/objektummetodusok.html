@@ -32,6 +32,7 @@
     }
     .lesson-button:hover, .lesson-button:focus { background-color: #0f3765; }
   </style>
+  <link rel="stylesheet" href="../../../../tanari-gombok.css">
 </head>
 <body><main><header><p class="label">11TC SZFT · JavaScript-alapok – 2. rész</p><h1>Objektummetódusok</h1><p>Függvények az objektumban, a this kulcsszó és számított adatok tárolása.</p></header><section><h2>Függvény is lehet egy tulajdonság értéke</h2><p>Egy objektum szöveget, számot, logikai értéket, tömböt, sőt másik objektumot is tartalmazhat. A függvény szintén érték, ezért tulajdonságként függvényt is tárolhatunk. Az objektumhoz kapcsolódó függvényt <strong>metódusnak</strong> nevezzük.</p><p>Az előző objektumot most alakítsd át: az előre kiszámított <code>age</code> helyére <code>birthYear</code> kerül, és hozzáadunk egy jogosítványt jelző logikai értéket. A korábbi objektumot cseréld le, ne deklaráld újra ugyanabban a fájlban!</p><pre><code>const janos = {
   firstName: &#x27;János&#x27;,
