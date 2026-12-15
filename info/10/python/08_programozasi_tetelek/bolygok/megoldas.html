@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolygók – megoldások</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="../../../../tanari-gombok.css">
+</head>
+<body>
+<main class="container py-5">
+<nav class="mb-4"><a class="btn btn-secondary" href="index.html">← Vissza a feladatokhoz</a> <a class="btn btn-secondary" href="../index.html">Programozási tételek</a></nav>
+<h1>Bolygók – megoldások</h1>
+<p class="lead">Mind a 7 feladat klasszikus és Pythonra jellemző megoldással.</p>
+<p>Minden kódblokk a kezdőadatok után önállóan kipróbálható.</p>
+<p><a class="btn btn-primary" href="bolygok_megoldas.py" download>Megoldások letöltése (.py)</a></p>
+<details class="my-4"><summary>Kezdőadatok</summary><pre class="bg-light p-3 rounded"><code>bolygo_nevek = [&quot;Merkúr&quot;, &quot;Vénusz&quot;, &quot;Föld&quot;, &quot;Mars&quot;, &quot;Jupiter&quot;, &quot;Szaturnusz&quot;, &quot;Uránusz&quot;, &quot;Neptunusz&quot;]
+tavolsagok_naptol = [57.9, 108.2, 149.6, 227.9, 778.6, 1433.5, 2872.5, 4495.1]  # millió km
+tipusok = [&quot;kőzetbolygó&quot;, &quot;kőzetbolygó&quot;, &quot;kőzetbolygó&quot;, &quot;kőzetbolygó&quot;, &quot;gázbolygó&quot;, &quot;gázbolygó&quot;, &quot;gázbolygó&quot;, &quot;gázbolygó&quot;]
+holdak_szamai = [0, 0, 1, 2, 79, 82, 27, 14]
+keringesi_idok = [88, 225, 365, 687, 4333, 10759, 30685, 60190]  # földi nap
+forgasi_idok = [1407.6, 5832.5, 24, 24.6, 9.9, 10.7, 17.2, 16.1]  # földi óra</code></pre></details>
+<section class="mt-5" id="feladat-1"><h2>1. Kőzetbolygók</h2><p>Számold meg, hány kőzetbolygó szerepel a megadott adatok között!</p><p class="alert alert-info">Megszámlálás. A count() az adott érték előfordulásait számolja meg.</p><h3 class="h5">Klasszikus megoldás</h3><pre class="bg-light p-3 rounded"><code>darab = 0
+for tipus in tipusok:
+    if tipus == &quot;kőzetbolygó&quot;:
+        darab += 1
+print(f&quot;A megadott listában {darab} kőzetbolygó szerepel.&quot;)</code></pre><h3 class="h5">Rövidebb Python-megoldás</h3><pre class="bg-light p-3 rounded"><code>darab = tipusok.count(&quot;kőzetbolygó&quot;)
+print(f&quot;A megadott listában {darab} kőzetbolygó szerepel.&quot;)</code></pre><details><summary>Várt eredmény</summary><pre>A megadott listában 4 kőzetbolygó szerepel.
+</pre></details></section>
+<section class="mt-5" id="feladat-2"><h2>2. Holdak összesen</h2><p>Számold ki, összesen hány holdjuk van a felsorolt bolygóknak!</p><p class="alert alert-info">Összegzés. A sum() a számlista összegét adja vissza.</p><h3 class="h5">Klasszikus megoldás</h3><pre class="bg-light p-3 rounded"><code>osszes_hold = 0
+for holdszam in holdak_szamai:
+    osszes_hold += holdszam
+print(f&quot;A felsorolt bolygóknak összesen {osszes_hold} holdjuk van a megadott adatok szerint.&quot;)</code></pre><h3 class="h5">Rövidebb Python-megoldás</h3><pre class="bg-light p-3 rounded"><code>osszes_hold = sum(holdak_szamai)
+print(f&quot;A felsorolt bolygóknak összesen {osszes_hold} holdjuk van a megadott adatok szerint.&quot;)</code></pre><details><summary>Várt eredmény</summary><pre>A felsorolt bolygóknak összesen 205 holdjuk van a megadott adatok szerint.
+</pre></details></section>
+<section class="mt-5" id="feladat-3"><h2>3. A legrövidebb nap</h2><p>Keresd meg, melyik bolygó forgási ideje a legkisebb! Írd ki a bolygó nevét!</p><p class="alert alert-info">Minimumkiválasztás. A minimum indexével érjük el a hozzá tartozó bolygó nevét. Holtversenyben mindkét változat az első találatot adja.</p><h3 class="h5">Klasszikus megoldás</h3><pre class="bg-light p-3 rounded"><code>min_index = 0
+for i in range(1, len(forgasi_idok)):
+    if forgasi_idok[i] &lt; forgasi_idok[min_index]:
+        min_index = i
+print(f&quot;A legrövidebb nap a {bolygo_nevek[min_index]} bolygón van.&quot;)</code></pre><h3 class="h5">Rövidebb Python-megoldás</h3><pre class="bg-light p-3 rounded"><code>min_ertek = min(forgasi_idok)
+min_index = forgasi_idok.index(min_ertek)
+print(f&quot;A legrövidebb nap a {bolygo_nevek[min_index]} bolygón van.&quot;)</code></pre><details><summary>Várt eredmény</summary><pre>A legrövidebb nap a Jupiter bolygón van.
+</pre></details></section>
+<section class="mt-5" id="feladat-4"><h2>4. A Naptól legtávolabbi bolygó</h2><p>Keresd meg, melyik bolygó van a legtávolabb a Naptól! Írd ki a bolygó nevét!</p><p class="alert alert-info">Maximumkiválasztás. A max() az értéket adja, az index() annak első helyét keresi meg.</p><h3 class="h5">Klasszikus megoldás</h3><pre class="bg-light p-3 rounded"><code>max_index = 0
+for i in range(1, len(tavolsagok_naptol)):
+    if tavolsagok_naptol[i] &gt; tavolsagok_naptol[max_index]:
+        max_index = i
+print(f&quot;A Naptól legtávolabbi bolygó a {bolygo_nevek[max_index]}.&quot;)</code></pre><h3 class="h5">Rövidebb Python-megoldás</h3><pre class="bg-light p-3 rounded"><code>max_ertek = max(tavolsagok_naptol)
+max_index = tavolsagok_naptol.index(max_ertek)
+print(f&quot;A Naptól legtávolabbi bolygó a {bolygo_nevek[max_index]}.&quot;)</code></pre><details><summary>Várt eredmény</summary><pre>A Naptól legtávolabbi bolygó a Neptunusz.
+</pre></details></section>
+<section class="mt-5" id="feladat-5"><h2>5. Névrészlet keresése</h2><p>Írd ki külön sorokba azoknak a bolygóknak a nevét, amelyek nevében szerepel a „nusz” szövegrész!</p><p class="alert alert-info">Kiválogatás. A listakifejezés összegyűjti a találatokat, a join() sortöréssel fűzi össze őket.</p><h3 class="h5">Klasszikus megoldás</h3><pre class="bg-light p-3 rounded"><code>print(&quot;A &#x27;nusz&#x27; szövegrészt tartalmazó bolygók:&quot;)
+for nev in bolygo_nevek:
+    if &quot;nusz&quot; in nev:
+        print(nev)</code></pre><h3 class="h5">Rövidebb Python-megoldás</h3><pre class="bg-light p-3 rounded"><code>talalatok = [nev for nev in bolygo_nevek if &quot;nusz&quot; in nev]
+print(&quot;A &#x27;nusz&#x27; szövegrészt tartalmazó bolygók:&quot;)
+print(&quot;\n&quot;.join(talalatok))</code></pre><details><summary>Várt eredmény</summary><pre>A &#x27;nusz&#x27; szövegrészt tartalmazó bolygók:
+Vénusz
+Szaturnusz
+Uránusz
+Neptunusz
+</pre></details></section>
+<section class="mt-5" id="feladat-6"><h2>6. A Plútó</h2><p>Döntsd el, szerepel-e a Plútó a bolygók listájában! Az eredményt egész mondatban írd ki!</p><p class="alert alert-info">Eldöntés. A ciklus az első találatnál megáll; ha a végére ér, nincs találat. Az in operátor ugyanezt egy lépésben vizsgálja.</p><h3 class="h5">Klasszikus megoldás</h3><pre class="bg-light p-3 rounded"><code>i = 0
+while i &lt; len(bolygo_nevek) and bolygo_nevek[i] != &quot;Plútó&quot;:
+    i += 1
+
+if i &lt; len(bolygo_nevek):
+    print(&quot;A Plútó szerepel a bolygók listájában.&quot;)
+else:
+    print(&quot;A Plútó nem szerepel a bolygók listájában.&quot;)</code></pre><h3 class="h5">Rövidebb Python-megoldás</h3><pre class="bg-light p-3 rounded"><code>if &quot;Plútó&quot; in bolygo_nevek:
+    print(&quot;A Plútó szerepel a bolygók listájában.&quot;)
+else:
+    print(&quot;A Plútó nem szerepel a bolygók listájában.&quot;)</code></pre><details><summary>Várt eredmény</summary><pre>A Plútó nem szerepel a bolygók listájában.
+</pre></details></section>
+<section class="mt-5" id="feladat-7"><h2>7. Egy év a Jupiteren</h2><p>Keresd meg a Jupitert a bolygók listájában! Írd ki, hány földi napig tart egy év a Jupiteren!</p><p class="alert alert-info">Lineáris keresés. Mivel a Jupiter biztosan szerepel, ez kiválasztás is lehetne; a határellenőrzés miatt a megoldás hiányzó névre sem dob hibát. Az index() előtt ezért vizsgáljuk az in operátorral, hogy a név szerepel-e.</p><h3 class="h5">Klasszikus megoldás</h3><pre class="bg-light p-3 rounded"><code>i = 0
+while i &lt; len(bolygo_nevek) and bolygo_nevek[i] != &quot;Jupiter&quot;:
+    i += 1
+
+if i &lt; len(bolygo_nevek):
+    print(f&quot;A Jupiteren egy év {keringesi_idok[i]} földi napig tart.&quot;)
+else:
+    print(&quot;A Jupiter nem szerepel a bolygók listájában.&quot;)</code></pre><h3 class="h5">Rövidebb Python-megoldás</h3><pre class="bg-light p-3 rounded"><code>if &quot;Jupiter&quot; in bolygo_nevek:
+    i = bolygo_nevek.index(&quot;Jupiter&quot;)
+    print(f&quot;A Jupiteren egy év {keringesi_idok[i]} földi napig tart.&quot;)
+else:
+    print(&quot;A Jupiter nem szerepel a bolygók listájában.&quot;)</code></pre><details><summary>Várt eredmény</summary><pre>A Jupiteren egy év 4333 földi napig tart.
+</pre></details></section>
+</main>
+</body>
+</html>

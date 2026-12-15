@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolygók – gyakorlás</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="../../../../tanari-gombok.css">
+</head>
+<body>
+<main class="container py-5">
+<nav class="mb-4"><a class="btn btn-secondary" href="../index.html">← Vissza a leckéhez</a></nav>
+<h1>Bolygók – gyakorlás</h1>
+<p class="lead">7 feladat a programozási tételekhez, valódi bolygóadatokon.</p>
+<p>Az azonos indexű listaelemek ugyanahhoz a bolygóhoz tartoznak. Először ciklussal oldd meg a feladatokat, utána próbáld ki a Python rövidebb eszközeit is. Az eredményedet a feladat alatti ellenőrzéssel hasonlítsd össze.</p>
+<p><a class="btn btn-primary" href="bolygok_feladatlap.py" download>Feladatlap letöltése (.py)</a> <a class="btn btn-outline-secondary" href="megoldas.html">Megoldások</a></p>
+<h2 class="h4 mt-4">Kezdőadatok</h2>
+<pre class="bg-light p-3 rounded"><code>bolygo_nevek = [&quot;Merkúr&quot;, &quot;Vénusz&quot;, &quot;Föld&quot;, &quot;Mars&quot;, &quot;Jupiter&quot;, &quot;Szaturnusz&quot;, &quot;Uránusz&quot;, &quot;Neptunusz&quot;]
+tavolsagok_naptol = [57.9, 108.2, 149.6, 227.9, 778.6, 1433.5, 2872.5, 4495.1]  # millió km
+tipusok = [&quot;kőzetbolygó&quot;, &quot;kőzetbolygó&quot;, &quot;kőzetbolygó&quot;, &quot;kőzetbolygó&quot;, &quot;gázbolygó&quot;, &quot;gázbolygó&quot;, &quot;gázbolygó&quot;, &quot;gázbolygó&quot;]
+holdak_szamai = [0, 0, 1, 2, 79, 82, 27, 14]
+keringesi_idok = [88, 225, 365, 687, 4333, 10759, 30685, 60190]  # földi nap
+forgasi_idok = [1407.6, 5832.5, 24, 24.6, 9.9, 10.7, 17.2, 16.1]  # földi óra</code></pre>
+<article class="card card-body mb-3"><h3 class="h5">1. Kőzetbolygók</h3><p>Számold meg, hány kőzetbolygó szerepel a megadott adatok között!</p><details><summary>Ellenőrzés</summary><p>4 kőzetbolygó</p></details></article>
+<article class="card card-body mb-3"><h3 class="h5">2. Holdak összesen</h3><p>Számold ki, összesen hány holdjuk van a felsorolt bolygóknak!</p><details><summary>Ellenőrzés</summary><p>205 hold</p></details></article>
+<article class="card card-body mb-3"><h3 class="h5">3. A legrövidebb nap</h3><p>Keresd meg, melyik bolygó forgási ideje a legkisebb! Írd ki a bolygó nevét!</p><details><summary>Ellenőrzés</summary><p>Jupiter</p></details></article>
+<article class="card card-body mb-3"><h3 class="h5">4. A Naptól legtávolabbi bolygó</h3><p>Keresd meg, melyik bolygó van a legtávolabb a Naptól! Írd ki a bolygó nevét!</p><details><summary>Ellenőrzés</summary><p>Neptunusz</p></details></article>
+<article class="card card-body mb-3"><h3 class="h5">5. Névrészlet keresése</h3><p>Írd ki külön sorokba azoknak a bolygóknak a nevét, amelyek nevében szerepel a „nusz” szövegrész!</p><details><summary>Ellenőrzés</summary><p>Vénusz, Szaturnusz, Uránusz, Neptunusz</p></details></article>
+<article class="card card-body mb-3"><h3 class="h5">6. A Plútó</h3><p>Döntsd el, szerepel-e a Plútó a bolygók listájában! Az eredményt egész mondatban írd ki!</p><details><summary>Ellenőrzés</summary><p>Nem szerepel.</p></details></article>
+<article class="card card-body mb-3"><h3 class="h5">7. Egy év a Jupiteren</h3><p>Keresd meg a Jupitert a bolygók listájában! Írd ki, hány földi napig tart egy év a Jupiteren!</p><details><summary>Ellenőrzés</summary><p>4333 földi nap</p></details></article>
+</main>
+</body>
+</html>

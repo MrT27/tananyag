@@ -1,13 +1,9 @@
-<!doctype html>
-<html lang="hu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bolygók – Python-dolgozat</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">  <link rel="stylesheet" href="../../../../../tanari-gombok.css">
-</head>
-<body><main class="container py-5"><a class="btn btn-secondary mb-4" href="../index.html">Vissza</a><h1>Bolygók – Python-dolgozat</h1><p class="lead">45 perc · 40 pont · 7 feladat</p><p><a class="btn btn-primary" href="bolygok_dolgozat.txt" download>Tanulói feladatlap letöltése</a> <a class="btn btn-outline-secondary" href="tanari.html">Tanári változat és megoldások</a></p><pre class="bg-light p-3 rounded"># PYTHON DOLGOZAT – BOLYGÓK ÉS PROGRAMOZÁSI TÉTELEK
-# Idő: 45 perc                     Összpontszám: 40 pont
+# BOLYGÓK – GYAKORLÁS A PROGRAMOZÁSI TÉTELEKHEZ
 #
-# A fájlt nevezd át erre: bolygok_dolgozat.py
 # A feladatok megoldásait egymás alá írd ebben a fájlban.
 # A megadott listákat használd. Az azonos indexű adatok ugyanahhoz a bolygóhoz tartoznak.
 # Minden eredményt érthető szöveggel írj ki.
+# Ha kész vagy, próbáld meg ugyanazt a Python rövidebb eszközeivel is.
 
 
 # KEZDŐADATOK
@@ -19,35 +15,34 @@ keringesi_idok = [88, 225, 365, 687, 4333, 10759, 30685, 60190]  # földi nap
 forgasi_idok = [1407.6, 5832.5, 24, 24.6, 9.9, 10.7, 17.2, 16.1]  # földi óra
 
 
-# 1. FELADAT – KŐZETBOLYGÓK (5 pont)
+# 1. FELADAT – KŐZETBOLYGÓK
 # Számold meg, hány kőzetbolygó szerepel a megadott adatok között!
 
 
-# 2. FELADAT – HOLDAK ÖSSZESEN (5 pont)
+# 2. FELADAT – HOLDAK ÖSSZESEN
 # Számold ki, összesen hány holdjuk van a felsorolt bolygóknak!
 
 
-# 3. FELADAT – A LEGRÖVIDEBB NAP (6 pont)
+# 3. FELADAT – A LEGRÖVIDEBB NAP
 # Keresd meg, melyik bolygó forgási ideje a legkisebb!
 # Írd ki a bolygó nevét!
 
 
-# 4. FELADAT – A NAPTÓL LEGTÁVOLABBI BOLYGÓ (6 pont)
+# 4. FELADAT – A NAPTÓL LEGTÁVOLABBI BOLYGÓ
 # Keresd meg, melyik bolygó van a legtávolabb a Naptól!
 # Írd ki a bolygó nevét!
 
 
-# 5. FELADAT – NÉVRÉSZLET KERESÉSE (6 pont)
+# 5. FELADAT – NÉVRÉSZLET KERESÉSE
 # Írd ki külön sorokba azoknak a bolygóknak a nevét,
 # amelyek nevében szerepel a „nusz” szövegrész!
 
 
-# 6. FELADAT – A PLÚTÓ (5 pont)
+# 6. FELADAT – A PLÚTÓ
 # Döntsd el, szerepel-e a Plútó a bolygók listájában!
 # Az eredményt egész mondatban írd ki!
 
 
-# 7. FELADAT – EGY ÉV A JUPITEREN (7 pont)
+# 7. FELADAT – EGY ÉV A JUPITEREN
 # Keresd meg a Jupitert a bolygók listájában!
 # Írd ki, hány földi napig tart egy év a Jupiteren!
-</pre></main></body></html>
