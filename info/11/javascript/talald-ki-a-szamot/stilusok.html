@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS-stílusok módosítása JavaScriptből</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f8f9fa; color: #172335; font: 1.05rem/1.6 system-ui, sans-serif; }
+    main { max-width: 62rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+    header, section, aside { padding: clamp(1rem, 3vw, 2rem); margin-bottom: 1rem; border: 1px solid #dce3eb; border-radius: 1rem; background: white; }
+    header { background: #eef7ff; }
+    h1, h2 { margin: 0 0 .5rem; line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); }
+    h2 { font-size: 1.45rem; }
+    p { margin: .6rem 0; }
+    li + li { margin-top: .35rem; }
+    .label { color: #244c78; font-weight: 700; }
+    pre { padding: .9rem 1rem; overflow: auto; background: #172335; color: #fff; border-radius: .6rem; font-size: .95rem; }
+    a { color: #154d8a; }
+    summary { cursor: pointer; font-weight: 700; }
+    .practice { border-inline-start: .35rem solid #288653; }
+    .lesson-button {
+      display: block;
+      padding: 12px 16px;
+      margin: 8px 0;
+      border-radius: 8px;
+      background-color: #154d8a;
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .lesson-button:hover, .lesson-button:focus { background-color: #0f3765; }
+  </style>
+  <link rel="stylesheet" href="../../../../tanari-gombok.css">
+</head>
+<body><main><header><p class="label">11TC SZFT · DOM és események</p><h1>CSS-stílusok módosítása JavaScriptből</h1><p>Zöld háttér és szélesebb számmező a helyes tipp után.</p></header><section><h2>Mit változtatunk meg találatkor?</h2><p>A játéklogika már felismeri a helyes tippet. Most a nyerésnek látványos visszajelzést is adunk: az oldal háttere zöldre vált, a számot tartalmazó mező pedig kétszer olyan széles lesz.</p><p>A meglévő Grid–Flexbox felületünkkel dolgozunk tovább. A CSS-fájlt ehhez nem kell átírni. A <code>script.js</code> fájlban a helyes tipp ágát bővítjük.</p></section>
+<section><h2>A kódágak megjelölése kommentekkel</h2><p>Az eseménykezelőben a négy eset továbbra is ebben a sorrendben szerepel: nincs bemenet, helyes szám, túl magas tipp, túl alacsony tipp. Rövid <code>//</code> kommentekkel jelöljük meg őket, hogy a hosszabb kód könnyebben követhető legyen. A stílusmódosításokat kizárólag a nyerő ágba tesszük.</p></section>
+<section><h2>Az oldal hátterének módosítása</h2><pre><code>document.querySelector(&#x27;body&#x27;).style.backgroundColor = &#x27;#60b347&#x27;;</code></pre><ol><li><code>document.querySelector('body')</code>: kiválasztja a dokumentum <code>body</code> elemét. Elemnévhez nem írunk pontot; a <code>.body</code> egy osztályt jelentene.</li><li><code>.style</code>: az elem inline CSS-stílusainak kezelését teszi lehetővé.</li><li><code>.backgroundColor</code>: a módosítandó CSS-tulajdonság JavaScriptben használt neve.</li><li><code>= '#60b347'</code>: beállítja a zöld színt. Ez egy hexadecimális RGB-színértéket tartalmazó karakterlánc.</li></ol><p>Az értékadáshoz ugyanúgy <code>=</code> jelet használunk, mint korábban a <code>textContent</code> vagy a <code>value</code> módosításánál.</p></section>
+<section><h2>Kötőjel helyett camelCase</h2><p>A CSS-ben <code>background-color</code>, pontjelöléses JavaScript-elérésnél viszont <code>backgroundColor</code> szerepel: elhagyjuk a kötőjelet, és a következő szót nagybetűvel kezdjük.</p><pre><code>// CSS-ben:
+// background-color: #60b347;
+
+// JavaScriptben:
+document.querySelector(&#x27;body&#x27;).style.backgroundColor = &#x27;#60b347&#x27;;</code></pre><p>Ugyanez a névátalakítás például a <code>font-size → fontSize</code> vagy a <code>border-bottom → borderBottom</code> esetén is megjelenik. A <code>style.background-color</code> nem ilyen tulajdonság-elérés: a kötőjelet a JavaScript kivonásként értelmezné.</p></section>
+<section><h2>A számmező szélességének növelése</h2><pre><code>document.querySelector(&#x27;.number&#x27;).style.width = &#x27;30rem&#x27;;</code></pre><p>A <code>.number</code> osztályt választjuk ki, ezért itt szükséges a pont. A kezdő CSS-ben a szélesség <code>15rem</code>; találatkor <code>30rem</code>-re növeljük.</p><p>A megadott CSS-értéket karakterláncként írjuk. Egy hosszértéknél az egységet is meg kell adni: <code>'30rem'</code>, <code>'300px'</code> vagy <code>'50%'</code> például értelmezhető. A <code>30rem</code> idézőjel nélkül hibás JavaScript, a <code>'30'</code> pedig nem megfelelő pozitív CSS-szélesség.</p><p>Ebben a példában mindkét stílusértéket idézőjelek közé írjuk. Nem minden CSS-tulajdonság igényel egységet, de a most módosított szélesség igen.</p></section>
+<section><h2>A nyerő ág egyben</h2><pre><code>} else if (guess === secretNumber) {
+  document.querySelector(&#x27;.message&#x27;).textContent = &#x27;🎉 Helyes szám!&#x27;;
+  document.querySelector(&#x27;body&#x27;).style.backgroundColor = &#x27;#60b347&#x27;;
+  document.querySelector(&#x27;.number&#x27;).style.width = &#x27;30rem&#x27;;
+}</code></pre><p>Ez a részlet a meglévő <code>if–else</code> lánc része, nem önállóan futtatható program. A két új sort a helyes szám üzenete alá illeszd! Ha az eseménykezelőn kívülre tennénk őket, már oldalbetöltéskor megváltozna a megjelenés.</p></section>
+<section><h2>Teljes kód az aktuális lépés végén</h2><p>Ha egyben szeretnéd ellenőrizni a megoldást, a korábbi kód helyett ezt használd a <code>script.js</code> fájlban. Ne adj hozzá még egy eseménykezelőt a meglévő mellé!</p><pre><code>&#x27;use strict&#x27;;
+
+const secretNumber = Math.trunc(Math.random() * 20) + 1;
+let score = 20;
+
+// Fejlesztés közben továbbra is látható a titkos szám.
+document.querySelector(&#x27;.number&#x27;).textContent = secretNumber;
+
+document.querySelector(&#x27;.check&#x27;).addEventListener(&#x27;click&#x27;, function () {
+  const guess = Number(document.querySelector(&#x27;.guess&#x27;).value);
+
+  // Ha nincs bemenet
+  if (!guess) {
+    document.querySelector(&#x27;.message&#x27;).textContent = &quot;⛔ Nem adtál meg számot!&quot;;
+  // Ha a játékos nyer
+  } else if (guess === secretNumber) {
+    document.querySelector(&#x27;.message&#x27;).textContent = &quot;🎉 Helyes szám!&quot;;
+    document.querySelector(&#x27;body&#x27;).style.backgroundColor = &#x27;#60b347&#x27;;
+    document.querySelector(&#x27;.number&#x27;).style.width = &#x27;30rem&#x27;;
+  // Ha a tipp túl magas
+  } else if (guess &gt; secretNumber) {
+    if (score &gt; 1) {
+      document.querySelector(&#x27;.message&#x27;).textContent = &quot;📈 Túl magas!&quot;;
+      score--;
+      document.querySelector(&#x27;.score&#x27;).textContent = score;
+    } else {
+      document.querySelector(&#x27;.message&#x27;).textContent = &quot;💥 Elvesztetted a játékot!&quot;;
+      score = 0;
+      document.querySelector(&#x27;.score&#x27;).textContent = score;
+    }
+  // Ha a tipp túl alacsony
+  } else if (guess &lt; secretNumber) {
+    if (score &gt; 1) {
+      document.querySelector(&#x27;.message&#x27;).textContent = &quot;📉 Túl alacsony!&quot;;
+      score--;
+      document.querySelector(&#x27;.score&#x27;).textContent = score;
+    } else {
+      document.querySelector(&#x27;.message&#x27;).textContent = &quot;💥 Elvesztetted a játékot!&quot;;
+      score = 0;
+      document.querySelector(&#x27;.score&#x27;).textContent = score;
+    }
+  }
+});</code></pre><p>A fejlesztési segítségként megjelenített titkos számot egyelőre megtartjuk, hogy könnyű legyen tesztelni a találatot. A két hibás tipp külön ága, a pontozás és a nulla pont utáni kattintások működése az előző lépést követi. Az Újra! gomb és a rekord még későbbi feladat.</p></section>
+<section><h2>Próba a böngészőben</h2><ol><li>Mentsd a fájlt, majd frissítsd a játék oldalát. A háttér kezdetben sötét, a számmező 15rem széles.</li><li>Adj egy hibás tippet. A pontszám csökkenjen, de a háttér és a szélesség ne változzon!</li><li>Írd be a fejlesztés közben látható titkos számot, és kattints az Ellenőrzés! gombra!</li><li>A találat üzenete mellett a háttér legyen zöld, a számmező 30rem széles.</li><li>Frissítsd az oldalt: ismét az eredeti CSS szerinti sötét háttér és kisebb szélesség jelenik meg.</li></ol></section>
+<section><h2>Inline stílus, nem a CSS-fájl átírása</h2><p>A fejlesztői eszközök <strong>Elements / Elemek</strong> nézetében vizsgáld meg a <code>body</code> és a <code>.number</code> elemet! Nyerés után az élő DOM-ban megjelenik a <code>style</code> attribútum, például:</p><pre><code>&lt;body style=&quot;background-color: rgb(96, 179, 71);&quot;&gt;
+
+&lt;div class=&quot;number&quot; style=&quot;width: 30rem;&quot;&gt;12&lt;/div&gt;</code></pre><p>A 12 itt csak szemléltető szám, nálad a kisorsolt szám szerepel. A böngésző a hexadecimális színt RGB-formában is megjelenítheti; ez ugyanaz a szín.</p><p>A JavaScript az elem inline stílusát módosította a böngészőben. A lemezen lévő <code>style.css</code> és a forrásként mentett HTML-fájl változatlan. A mi CSS-ünk normál szabályait az inline érték felülírja; újratöltéskor ezek a futás közbeni beállítások elvesznek.</p></section>
+<section><h2>A terminálpanel bezárása</h2><p>Ha helyi kiszolgálót futtatsz a VS Code termináljában, a panel elrejtése önmagában nem állítja le a folyamatot. A futó parancsot a terminálban <strong>Ctrl + C</strong> kombinációval szakíthatod meg; a terminál melletti kuka ikon a terminálpéldányt zárja be. A panelt elrejtheted, ha több hely kell a kódnak.</p></section>
+<section><h2>A következő lépés</h2><p>A következő kihívás az <strong>Újra!</strong> gomb működésének elkészítése: új játék indítása és a megjelenés visszaállítása. Ennek megoldását ebben a leckében még nem vezetjük be.</p></section><nav aria-label="Tananyag navigáció"><a class="lesson-button" href="jateklogika.html">Előző · A játék logikája</a><a class="lesson-button" href="../index.html">Vissza a JavaScript tananyaghoz</a></nav></main></body></html>
