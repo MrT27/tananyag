@@ -41,8 +41,17 @@
       <h1>Találd ki a számot!</h1>
       <p>A projekt bemutatása és az első HTML-elem kiválasztása JavaScriptből.</p>
     </header>
+<section aria-label="A számkitalálós játék leckéi"><h2>A projekt leckéi</h2>
+<a class="lesson-button" href="index.html#projektinditas">Projektindítás és kezdőfájlok</a>
+<a class="lesson-button" href="dom.html">Mi a DOM?</a>
+<a class="lesson-button" href="elemek.html">Elemek kiválasztása és módosítása</a>
+<a class="lesson-button" href="kattintas.html">Kattintások kezelése</a>
+<a class="lesson-button" href="jateklogika.html">A játék logikája</a>
+<a class="lesson-button" href="stilusok.html">CSS-stílusok módosítása</a>
+</section>
+
     <section>
-      <h2>Milyen játékot készítünk?</h2>
+      <h2 id="projektinditas">Milyen játékot készítünk?</h2>
       <p>A kész játékban egy 1 és 20 közötti titkos számot kell kitalálni. Az üzenet megmondja, hogy a tipp túl alacsony, túl magas vagy helyes. A pontszám 20-ról indul, és minden sikertelen tippnél eggyel csökken. Találatkor a háttér zöldre vált, és szükség esetén frissül a rekord. Az Újra! gomb új kört indít, a rekordot az oldalon belül megtartja.</p>
       <p>A kezdőcsomag a játék HTML- és CSS-fájljait tartalmazza. Az elrendezést Grid és Flexbox adja. A játék működését a következő leckékben építjük hozzá.</p>
       <a class="lesson-button" href="kezdo.zip" download>Kezdőcsomag letöltése (ZIP)</a>
@@ -68,7 +77,7 @@
       <pre><code>console.log(document.querySelector('.message').textContent);</code></pre>
       <p>A <code>querySelector()</code> eredményén elérjük a <code>textContent</code> tulajdonságot. A konzolban most a <strong>Kezdj el tippelni...</strong> szöveg jelenik meg. Ezzel létrejött az első kapcsolat a kód és a böngészőben látható felület között. A DOM jelentését a következő leckében bontjuk ki.</p>
     </section>
-<section><h2>A projekt leckéi</h2><a class="lesson-button" href="dom.html">a dokumentum objektummodellje</a><a class="lesson-button" href="elemek.html">elemek módosítása</a><a class="lesson-button" href="kattintas.html">kattintások kezelése</a><a class="lesson-button" href="jateklogika.html">a játék logikája</a><a class="lesson-button" href="stilusok.html">CSS-stílusok módosítása</a></section>
+
     <nav aria-label="Tananyag navigáció">
       <a class="lesson-button" href="../index.html">Vissza a JavaScript tananyaghoz</a>
       <a class="lesson-button" href="dom.html">Következő · Mi a DOM?</a>
